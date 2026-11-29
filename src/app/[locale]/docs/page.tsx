@@ -358,7 +358,7 @@ export default function DocsPage() {
                 {isEn ? "1. Overview & Philosophy" : "1. Visão Geral e Filosofia"}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                O <strong>QuackSec</strong> é uma solução completa de <strong>Application Security Posture Management (ASPM)</strong> desenvolvida para democratizar e desmistificar a segurança de aplicações web e APIs. Ao contrário de ferramentas que apenas despejam listas intermináveis de alertas alarmantes, o QuackSec opera sob o lema <em>&ldquo;Segurança que ensina&rdquo;</em>.
+                {isEn ? <><strong>QuackSec</strong> is a complete <strong>Application Security Posture Management (ASPM)</strong> solution designed to democratize and demystify web application and API security. Unlike tools that merely dump endless lists of alarming alerts, QuackSec operates under the motto <em>&ldquo;Security that teaches&rdquo;</em>.</> : <>O <strong>QuackSec</strong> é uma solução completa de <strong>Application Security Posture Management (ASPM)</strong> desenvolvida para democratizar e desmistificar a segurança de aplicações web e APIs. Ao contrário de ferramentas que apenas despejam listas intermináveis de alertas alarmantes, o QuackSec opera sob o lema <em>&ldquo;Segurança que ensina&rdquo;</em>.</>}
               </p>
 
               <div className="grid gap-4 sm:grid-cols-3 pt-2">
@@ -366,9 +366,11 @@ export default function DocsPage() {
                   <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10 text-primary">
                     <Shield className="h-4 w-4" />
                   </div>
-                  <h3 className="text-sm font-semibold">Postura Proativa</h3>
+                  <h3 className="text-sm font-semibold">{isEn ? "Proactive Posture" : "Postura Proativa"}</h3>
                   <p className="text-xs text-muted-foreground">
-                    Audita aplicações em execução por meio de abordagens não-invasivas e simulações seguras de testes de segurança.
+                    {isEn
+                      ? "Audits running applications through non-invasive approaches and safe security testing simulations."
+                      : "Audita aplicações em execução por meio de abordagens não-invasivas e simulações seguras de testes de segurança."}
                   </p>
                 </div>
 
@@ -376,9 +378,11 @@ export default function DocsPage() {
                   <div className="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                     <Sparkles className="h-4 w-4" />
                   </div>
-                  <h3 className="text-sm font-semibold">Inteligência Educativa</h3>
+                  <h3 className="text-sm font-semibold">{isEn ? "Educational Intelligence" : "Inteligência Educativa"}</h3>
                   <p className="text-xs text-muted-foreground">
-                    Cada vulnerabilidade é acompanhada por uma explicação clara do impacto e exemplos reais de código para correção imediata.
+                    {isEn
+                      ? "Every vulnerability comes with a clear explanation of its impact and real code examples for immediate fixes."
+                      : "Cada vulnerabilidade é acompanhada por uma explicação clara do impacto e exemplos reais de código para correção imediata."}
                   </p>
                 </div>
 
@@ -386,9 +390,11 @@ export default function DocsPage() {
                   <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10 text-primary">
                     <ShieldCheck className="h-4 w-4" />
                   </div>
-                  <h3 className="text-sm font-semibold">Segurança Ética</h3>
+                  <h3 className="text-sm font-semibold">{isEn ? "Ethical Security" : "Segurança Ética"}</h3>
                   <p className="text-xs text-muted-foreground">
-                    Verificação rigorosa de autorização de alvos para garantir que apenas proprietários legítimos possam escanear seus sistemas.
+                    {isEn
+                      ? "Strict target authorization verification to ensure that only legitimate owners can scan their systems."
+                      : "Verificação rigorosa de autorização de alvos para garantir que apenas proprietários legítimos possam escanear seus sistemas."}
                   </p>
                 </div>
               </div>
@@ -400,35 +406,47 @@ export default function DocsPage() {
                 {isEn ? "How QuackSec Works: Step-by-Step Flow" : "Como Funciona o QuackSec: Fluxo Passo a Passo"}
               </h2>
               <p className="text-sm text-muted-foreground">
-                O ciclo de uso da plataforma foi pensado para ser ágil e intuitivo, desde o cadastro até a remediação das falhas:
+                {isEn
+                  ? "The platform's workflow is designed to be fast and intuitive, from sign-up through remediation of findings:"
+                  : "O ciclo de uso da plataforma foi pensado para ser ágil e intuitivo, desde o cadastro até a remediação das falhas:"}
               </p>
 
               <div className="space-y-3 pt-2">
                 {[
                   {
                     step: "01",
-                    title: "Cadastro & Confirmação de E-mail",
-                    desc: "Crie sua conta e confirme a autenticidade do seu e-mail através do código numérico de 6 dígitos enviado para sua caixa de entrada.",
+                    title: isEn ? "Sign-Up & Email Confirmation" : "Cadastro & Confirmação de E-mail",
+                    desc: isEn
+                      ? "Create your account and verify your email address with the 6-digit numeric code sent to your inbox."
+                      : "Crie sua conta e confirme a autenticidade do seu e-mail através do código numérico de 6 dígitos enviado para sua caixa de entrada.",
                   },
                   {
                     step: "02",
-                    title: "Cadastro e Validação do Domínio",
-                    desc: "Adicione o domínio da sua aplicação e comprove a propriedade via registro DNS TXT ou publicação de arquivo em /.well-known.",
+                    title: isEn ? "Domain Registration & Verification" : "Cadastro e Validação do Domínio",
+                    desc: isEn
+                      ? "Add your application's domain and prove ownership via a DNS TXT record or by publishing a file under /.well-known."
+                      : "Adicione o domínio da sua aplicação e comprove a propriedade via registro DNS TXT ou publicação de arquivo em /.well-known.",
                   },
                   {
                     step: "03",
-                    title: "Execução do Scan Personalizado",
-                    desc: "Inicie uma varredura selecionando os motores de análise desejados (API Scanner, Headers de Configuração e Análise de Dependências).",
+                    title: isEn ? "Custom Scan Execution" : "Execução do Scan Personalizado",
+                    desc: isEn
+                      ? "Start a scan by selecting the analysis engines you want (API Scanner, Configuration Headers, and Dependency Analysis)."
+                      : "Inicie uma varredura selecionando os motores de análise desejados (API Scanner, Headers de Configuração e Análise de Dependências).",
                   },
                   {
                     step: "04",
-                    title: "Análise do Security Score & Relatórios",
-                    desc: "Consulte o cálculo da pontuação de segurança, visualize evidências técnicas sem ruído e classifique os riscos por severidade.",
+                    title: isEn ? "Security Score & Report Analysis" : "Análise do Security Score & Relatórios",
+                    desc: isEn
+                      ? "Review the security score calculation, see noise-free technical evidence, and classify risks by severity."
+                      : "Consulte o cálculo da pontuação de segurança, visualize evidências técnicas sem ruído e classifique os riscos por severidade.",
                   },
                   {
                     step: "05",
-                    title: "Criação de Planos de Correção com IA",
-                    desc: "Agrupe vulnerabilidades em planos de ação colaborativos com suporte a sugestões de código fornecidas por Inteligência Artificial.",
+                    title: isEn ? "AI-Powered Remediation Plans" : "Criação de Planos de Correção com IA",
+                    desc: isEn
+                      ? "Group vulnerabilities into collaborative action plans with AI-generated code suggestions."
+                      : "Agrupe vulnerabilidades em planos de ação colaborativos com suporte a sugestões de código fornecidas por Inteligência Artificial.",
                   },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 rounded-lg border border-border bg-card/60 p-4">
@@ -450,23 +468,27 @@ export default function DocsPage() {
                 {isEn ? "Account Registration & 6-Digit Verification" : "Cadastro e Verificação de E-mail (Código de 6 Dígitos)"}
               </h2>
               <p className="text-sm text-muted-foreground">
-                Para manter a integridade da plataforma e mitigar abusos, o QuackSec utiliza um mecanismo seguro de confirmação de e-mail antes de liberar ações sensíveis:
+                {isEn
+                  ? "To maintain platform integrity and prevent abuse, QuackSec uses a secure email confirmation mechanism before enabling sensitive actions:"
+                  : "Para manter a integridade da plataforma e mitigar abusos, o QuackSec utiliza um mecanismo seguro de confirmação de e-mail antes de liberar ações sensíveis:"}
               </p>
 
               <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-3 text-xs leading-relaxed">
                 <div className="flex items-center gap-2 text-foreground font-medium">
                   <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                  Código de Uso Único
+                  {isEn ? "Single-Use Code" : "Código de Uso Único"}
                 </div>
                 <p className="text-muted-foreground">
-                  Ao criar sua conta, um código numérico de 6 dígitos é enviado para o seu e-mail cadastrado. Esse código tem validade de <strong>10 minutos</strong> e permite até 5 tentativas.
+                  {isEn ? <>When you create your account, a 6-digit numeric code is sent to your registered email address. The code is valid for <strong>10 minutes</strong> and allows up to 5 attempts.</> : <>Ao criar sua conta, um código numérico de 6 dígitos é enviado para o seu e-mail cadastrado. Esse código tem validade de <strong>10 minutos</strong> e permite até 5 tentativas.</>}
                 </p>
                 <div className="flex items-center gap-2 text-foreground font-medium pt-1">
                   <ShieldAlert className="h-4 w-4 text-amber-500" />
-                  Ações Protegidas
+                  {isEn ? "Protected Actions" : "Ações Protegidas"}
                 </div>
                 <p className="text-muted-foreground">
-                  Enquanto seu e-mail não estiver validado, um banner discreto permanecerá visível nas páginas do painel, e as ações de adicionar domínios e executar scans ficarão pausadas até a confirmação.
+                  {isEn
+                    ? "Until your email is verified, a discreet banner remains visible on dashboard pages, and adding domains and running scans stay paused until confirmation."
+                    : "Enquanto seu e-mail não estiver validado, um banner discreto permanecerá visível nas páginas do painel, e as ações de adicionar domínios e executar scans ficarão pausadas até a confirmação."}
                 </p>
               </div>
             </section>
@@ -481,16 +503,16 @@ export default function DocsPage() {
                 {isEn ? "2. Domain Verification Guide" : "2. Guia Completo de Validação de Domínio"}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                No QuackSec, <strong>nenhuma varredura pode ser iniciada contra um host sem que você comprove que é o proprietário legítimo</strong> daquele domínio ou servidor. Essa proteção elimina riscos de uso indevido da plataforma para testes não autorizados contra terceiros.
+                {isEn ? <>At QuackSec, <strong>no scan can be started against a host until you prove you are the legitimate owner of that domain or server</strong>. This protection eliminates the risk of misuse of the platform for unauthorized testing against third parties.</> : <>No QuackSec, <strong>nenhuma varredura pode ser iniciada contra um host sem que você comprove que é o proprietário legítimo</strong> daquele domínio ou servidor. Essa proteção elimina riscos de uso indevido da plataforma para testes não autorizados contra terceiros.</>}
               </p>
 
               <div className="rounded-lg border border-blue-500/20 bg-blue-500/5 p-4 text-xs space-y-2 text-blue-900 dark:text-blue-200">
                 <div className="flex items-center gap-2 font-medium">
                   <Info className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                  Regra do Domínio Apex
+                  {isEn ? "Apex Domain Rule" : "Regra do Domínio Apex"}
                 </div>
                 <p className="text-blue-800/80 dark:text-blue-300">
-                  Ao validar o domínio raiz (apex, ex: <code>meusite.com</code>) através do método <strong>DNS (TXT)</strong>, todos os subdomínios vinculados (ex: <code>api.meusite.com</code>, <code>staging.meusite.com</code>, <code>app.meusite.com</code>) tornam-se automaticamente autorizados para scan!
+                  {isEn ? <>When you verify the root (apex) domain (e.g. <code>meusite.com</code>) using the <strong>DNS (TXT)</strong> method, all linked subdomains (e.g. <code>api.meusite.com</code>, <code>staging.meusite.com</code>, <code>app.meusite.com</code>) are automatically authorized for scanning!</> : <>Ao validar o domínio raiz (apex, ex: <code>meusite.com</code>) através do método <strong>DNS (TXT)</strong>, todos os subdomínios vinculados (ex: <code>api.meusite.com</code>, <code>staging.meusite.com</code>, <code>app.meusite.com</code>) tornam-se automaticamente autorizados para scan!</>}
                 </p>
               </div>
             </section>
@@ -502,26 +524,26 @@ export default function DocsPage() {
                 {isEn ? "Method 1: DNS TXT Record (Recommended)" : "Método 1: Registro DNS (TXT) — Recomendado"}
               </h3>
               <p className="text-sm text-muted-foreground">
-                Este é o método mais prático e recomendado. Basta adicionar uma entrada do tipo <strong>TXT</strong> na zona DNS do seu provedor de domínio.
+                {isEn ? <>This is the most practical and recommended method. Simply add a <strong>TXT</strong> record in the DNS zone of your domain provider.</> : <>Este é o método mais prático e recomendado. Basta adicionar uma entrada do tipo <strong>TXT</strong> na zona DNS do seu provedor de domínio.</>}
               </p>
 
               <div className="rounded-lg border border-border bg-card p-4 space-y-3">
                 <h4 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                  Parâmetros de Configuração
+                  {isEn ? "Configuration Parameters" : "Parâmetros de Configuração"}
                 </h4>
                 <div className="grid gap-2 sm:grid-cols-2 text-xs">
                   <div className="rounded border border-border/80 bg-muted/40 p-2.5">
-                    <span className="font-semibold text-foreground">Tipo de Registro:</span>
+                    <span className="font-semibold text-foreground">{isEn ? "Record Type:" : "Tipo de Registro:"}</span>
                     <p className="font-mono text-primary font-bold mt-0.5">TXT</p>
                   </div>
                   <div className="rounded border border-border/80 bg-muted/40 p-2.5">
-                    <span className="font-semibold text-foreground">Nome / Host:</span>
+                    <span className="font-semibold text-foreground">{isEn ? "Name / Host:" : "Nome / Host:"}</span>
                     <p className="font-mono text-primary font-bold mt-0.5">_quacksec-challenge</p>
-                    <span className="text-[10px] text-muted-foreground">(ou _quacksec-challenge.seudominio.com)</span>
+                    <span className="text-[10px] text-muted-foreground">{isEn ? "(or _quacksec-challenge.seudominio.com)" : "(ou _quacksec-challenge.seudominio.com)"}</span>
                   </div>
                   <div className="rounded border border-border/80 bg-muted/40 p-2.5 sm:col-span-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-foreground">Valor / Conteúdo do Registro:</span>
+                      <span className="font-semibold text-foreground">{isEn ? "Value / Record Content:" : "Valor / Conteúdo do Registro:"}</span>
                       <Button
                         variant="ghost"
                         size="sm"
@@ -529,21 +551,23 @@ export default function DocsPage() {
                         onClick={() => handleCopy("quacksec-verify=f8a12e34-5678-90ab-cdef-1234567890ab", "dns-example")}
                       >
                         {copiedKey === "dns-example" ? <Check className="h-3 w-3 text-emerald-500 mr-1" /> : <Copy className="h-3 w-3 mr-1" />}
-                        {copiedKey === "dns-example" ? "Copiado!" : "Copiar"}
+                        {copiedKey === "dns-example" ? (isEn ? "Copied!" : "Copiado!") : (isEn ? "Copy" : "Copiar")}
                       </Button>
                     </div>
                     <p className="font-mono text-xs text-foreground bg-background p-1.5 rounded mt-1 border border-border/60 overflow-x-auto">
                       quacksec-verify=f8a12e34-5678-90ab-cdef-1234567890ab
                     </p>
                     <span className="text-[10px] text-muted-foreground">
-                      * O token específico da sua conta é gerado automaticamente na página Domínios.
+                      {isEn
+                        ? "* The token specific to your account is generated automatically on the Domains page."
+                        : "* O token específico da sua conta é gerado automaticamente na página Domínios."}
                     </span>
                   </div>
                 </div>
 
                 <div className="pt-2">
                   <h4 className="text-xs font-semibold text-muted-foreground mb-2">
-                    Como testar no terminal se a entrada propagou:
+                    {isEn ? "How to test in the terminal whether the record has propagated:" : "Como testar no terminal se a entrada propagou:"}
                   </h4>
                   <div className="relative rounded-lg bg-neutral-950 p-3 font-mono text-xs text-neutral-200">
                     <div className="flex items-center justify-between pb-2 border-b border-neutral-800 text-[11px] text-neutral-400">
@@ -555,7 +579,7 @@ export default function DocsPage() {
                         onClick={() => handleCopy("dig TXT _quacksec-challenge.seudominio.com +short", "dns-dig")}
                       >
                         {copiedKey === "dns-dig" ? <Check className="h-3 w-3 text-emerald-400 mr-1" /> : <Copy className="h-3 w-3 mr-1" />}
-                        Copiar
+                        {isEn ? "Copy" : "Copiar"}
                       </Button>
                     </div>
                     <pre className="pt-2 overflow-x-auto">
@@ -574,23 +598,25 @@ export default function DocsPage() {
                 {isEn ? "Method 2: Verification File (.well-known)" : "Método 2: Arquivo de Verificação (.well-known)"}
               </h3>
               <p className="text-sm text-muted-foreground">
-                Se você não possui acesso à zona DNS do domínio, pode validar a propriedade servindo um arquivo estático seguro na raiz pública da sua aplicação web.
+                {isEn
+                  ? "If you don't have access to the domain's DNS zone, you can verify ownership by serving a secure static file at the public root of your web application."
+                  : "Se você não possui acesso à zona DNS do domínio, pode validar a propriedade servindo um arquivo estático seguro na raiz pública da sua aplicação web."}
               </p>
 
               <div className="rounded-lg border border-border bg-card p-4 space-y-3">
                 <div className="text-xs space-y-1">
-                  <span className="font-semibold text-foreground">URL onde o arquivo deve responder:</span>
+                  <span className="font-semibold text-foreground">{isEn ? "URL where the file must respond:" : "URL onde o arquivo deve responder:"}</span>
                   <p className="font-mono bg-muted/60 p-2 rounded text-primary text-xs break-all">
                     https://seudominio.com/.well-known/quacksec-verification.txt
                   </p>
                   <span className="text-[11px] text-muted-foreground">
-                    O arquivo deve retornar status HTTP <code>200 OK</code> e conter exatamente o token de verificação.
+                    {isEn ? <>The file must return HTTP status <code>200 OK</code> and contain exactly the verification token.</> : <>O arquivo deve retornar status HTTP <code>200 OK</code> e conter exatamente o token de verificação.</>}
                   </span>
                 </div>
 
                 <div className="pt-2">
                   <h4 className="text-xs font-semibold text-muted-foreground mb-2">
-                    Exemplos de configuração por framework/servidor:
+                    {isEn ? "Configuration examples by framework/server:" : "Exemplos de configuração por framework/servidor:"}
                   </h4>
 
                   <Tabs defaultValue="nextjs" className="w-full">
@@ -604,11 +630,11 @@ export default function DocsPage() {
                     <TabsContent value="nextjs" className="pt-2">
                       <div className="rounded bg-neutral-950 p-3 font-mono text-xs text-neutral-200">
                         <p className="text-neutral-400 text-[11px] pb-1.5">
-                          Crie a pasta e arquivo dentro de <code>public/</code>:
+                          {isEn ? <>Create the folder and file inside <code>public/</code>:</> : <>Crie a pasta e arquivo dentro de <code>public/</code>:</>}
                         </p>
                         <code>public/.well-known/quacksec-verification.txt</code>
                         <div className="mt-2 text-neutral-400 border-t border-neutral-800 pt-2">
-                          Conteúdo do arquivo:
+                          {isEn ? "File content:" : "Conteúdo do arquivo:"}
                         </div>
                         <code className="text-emerald-400">quacksec-verify=f8a12e34-5678-90ab-cdef-1234567890ab</code>
                       </div>
@@ -628,7 +654,9 @@ export default function DocsPage() {
                     <TabsContent value="apache" className="pt-2">
                       <div className="rounded bg-neutral-950 p-3 font-mono text-xs text-neutral-200">
                         <p className="text-neutral-400 text-[11px] pb-1.5">
-                          Coloque o arquivo diretamente no diretório raiz do Apache:
+                          {isEn
+                            ? "Place the file directly in the Apache root directory:"
+                            : "Coloque o arquivo diretamente no diretório raiz do Apache:"}
                         </p>
                         <code>/var/www/html/.well-known/quacksec-verification.txt</code>
                       </div>
@@ -648,7 +676,7 @@ export default function DocsPage() {
 
                 <div className="pt-2">
                   <h4 className="text-xs font-semibold text-muted-foreground mb-1.5">
-                    Como validar com cURL no terminal:
+                    {isEn ? "How to validate with cURL in the terminal:" : "Como validar com cURL no terminal:"}
                   </h4>
                   <div className="rounded bg-neutral-950 p-2.5 font-mono text-xs text-neutral-200">
                     <code>curl -i https://seudominio.com/.well-known/quacksec-verification.txt</code>
@@ -666,20 +694,22 @@ export default function DocsPage() {
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1.5">
                   <span className="font-semibold text-foreground flex items-center gap-1.5">
                     <CheckCircle className="h-4 w-4 text-emerald-500" />
-                    Validade de 30 Dias
+                    {isEn ? "30-Day Validity" : "Validade de 30 Dias"}
                   </span>
                   <p className="text-muted-foreground leading-relaxed">
-                    A verificação é válida por 30 dias contínuos. Uma rotina automática reverifica periodicamente seu domínio para garantir renovação transparente sem interrupções.
+                    {isEn
+                      ? "Verification is valid for 30 continuous days. An automatic routine periodically re-verifies your domain to ensure seamless renewal without interruptions."
+                      : "A verificação é válida por 30 dias contínuos. Uma rotina automática reverifica periodicamente seu domínio para garantir renovação transparente sem interrupções."}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1.5">
                   <span className="font-semibold text-foreground flex items-center gap-1.5">
                     <ShieldAlert className="h-4 w-4 text-amber-500" />
-                    Hosts Públicos & Compartilhados
+                    {isEn ? "Public & Shared Hosts" : "Hosts Públicos & Compartilhados"}
                   </span>
                   <p className="text-muted-foreground leading-relaxed">
-                    Sufixos públicos de hospedagem compartilhada (como <code>*.vercel.app</code> ou <code>*.onrender.com</code>) só podem ser validados via arquivo no subdomínio individual exato.
+                    {isEn ? <>Public shared-hosting suffixes (such as <code>*.vercel.app</code> or <code>*.onrender.com</code>) can only be verified via a file on the exact individual subdomain.</> : <>Sufixos públicos de hospedagem compartilhada (como <code>*.vercel.app</code> ou <code>*.onrender.com</code>) só podem ser validados via arquivo no subdomínio individual exato.</>}
                   </p>
                 </div>
               </div>
@@ -695,7 +725,9 @@ export default function DocsPage() {
                 {isEn ? "3. The 3 Security Scan Engines" : "3. Os 3 Motores de Análise de Segurança"}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                O QuackSec integra 3 serviços complementares de auditoria que você pode selecionar de forma individual ou combinada em uma única execução:
+                {isEn
+                  ? "QuackSec integrates 3 complementary auditing services that you can select individually or combine in a single run:"
+                  : "O QuackSec integra 3 serviços complementares de auditoria que você pode selecionar de forma individual ou combinada em uma única execução:"}
               </p>
             </section>
 
@@ -709,24 +741,26 @@ export default function DocsPage() {
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold">API Scanner</h3>
-                      <p className="text-xs text-muted-foreground font-mono">id do serviço: api_scanner</p>
+                      <p className="text-xs text-muted-foreground font-mono">{isEn ? "Service ID: api_scanner" : "id do serviço: api_scanner"}</p>
                     </div>
                   </div>
                   <Badge variant="outline" className="border-primary/40 text-primary">DAST & API Security</Badge>
                 </div>
 
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                  Testa ativamente as rotas de API da sua aplicação web para descobrir vulnerabilidades estruturais de comunicação, configurações fracas de endpoints e rotas sensíveis expostas.
+                  {isEn
+                    ? "Actively tests your web application's API routes to uncover structural communication vulnerabilities, weak endpoint configurations, and exposed sensitive routes."
+                    : "Testa ativamente as rotas de API da sua aplicação web para descobrir vulnerabilidades estruturais de comunicação, configurações fracas de endpoints e rotas sensíveis expostas."}
                 </p>
 
                 <div className="space-y-2 text-xs">
-                  <span className="font-semibold text-foreground">O que este módulo audita:</span>
+                  <span className="font-semibold text-foreground">{isEn ? "What this module audits:" : "O que este módulo audita:"}</span>
                   <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
-                    <li>Métodos HTTP inseguros permitidos no servidor (PUT, DELETE sem autenticação, TRACE).</li>
-                    <li>Erros de configuração de <strong>CORS</strong> (origem wildcard <code>*</code> com credenciais ativas).</li>
-                    <li>Falta de cabeçalhos de controle de cache em respostas contendo dados sensíveis.</li>
-                    <li>Detecção de endpoints comuns desprotegidos (Swagger UI, documentações OpenAPI expostas sem auth, rotas de GraphQL).</li>
-                    <li>Validação de parâmetros e cabeçalhos de proteção contra injeções.</li>
+                    <li>{isEn ? "Insecure HTTP methods allowed on the server (PUT, DELETE without authentication, TRACE)." : "Métodos HTTP inseguros permitidos no servidor (PUT, DELETE sem autenticação, TRACE)."}</li>
+                    <li>{isEn ? <><strong>CORS</strong> misconfigurations (wildcard origin <code>*</code> with active credentials).</> : <>Erros de configuração de <strong>CORS</strong> (origem wildcard <code>*</code> com credenciais ativas).</>}</li>
+                    <li>{isEn ? "Missing cache-control headers on responses containing sensitive data." : "Falta de cabeçalhos de controle de cache em respostas contendo dados sensíveis."}</li>
+                    <li>{isEn ? "Detection of common unprotected endpoints (Swagger UI, OpenAPI docs exposed without auth, GraphQL routes)." : "Detecção de endpoints comuns desprotegidos (Swagger UI, documentações OpenAPI expostas sem auth, rotas de GraphQL)."}</li>
+                    <li>{isEn ? "Parameter validation and protective headers against injections." : "Validação de parâmetros e cabeçalhos de proteção contra injeções."}</li>
                   </ul>
                 </div>
               </div>
@@ -741,26 +775,28 @@ export default function DocsPage() {
                       <Lock className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold">Analisador de Configurações</h3>
-                      <p className="text-xs text-muted-foreground font-mono">id do serviço: config_analyzer</p>
+                      <h3 className="text-lg font-semibold">{isEn ? "Configuration Analyzer" : "Analisador de Configurações"}</h3>
+                      <p className="text-xs text-muted-foreground font-mono">{isEn ? "Service ID: config_analyzer" : "id do serviço: config_analyzer"}</p>
                     </div>
                   </div>
                   <Badge variant="outline" className="border-blue-500/40 text-blue-600 dark:text-blue-400">Security Headers & Posture</Badge>
                 </div>
 
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                  Inspeciona a postura dos cabeçalhos HTTP, certificados SSL/TLS, políticas de cookies e exposição acidental de arquivos de configuração no servidor web.
+                  {isEn
+                    ? "Inspects HTTP header posture, SSL/TLS certificates, cookie policies, and accidental exposure of configuration files on the web server."
+                    : "Inspeciona a postura dos cabeçalhos HTTP, certificados SSL/TLS, políticas de cookies e exposição acidental de arquivos de configuração no servidor web."}
                 </p>
 
                 <div className="space-y-2 text-xs">
-                  <span className="font-semibold text-foreground">O que este módulo audita:</span>
+                  <span className="font-semibold text-foreground">{isEn ? "What this module audits:" : "O que este módulo audita:"}</span>
                   <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
-                    <li><strong>Strict-Transport-Security (HSTS)</strong>: Forçamento obrigatório de HTTPS e proteção contra SSL Stripping.</li>
-                    <li><strong>Content-Security-Policy (CSP)</strong>: Barreiras robustas contra ataques de Cross-Site Scripting (XSS).</li>
-                    <li><strong>X-Frame-Options & X-Content-Type-Options</strong>: Proteções essenciais contra Clickjacking e MIME sniffing.</li>
-                    <li><strong>Referrer-Policy & Permissions-Policy</strong>: Restrição de vazamento de dados em navegações externas.</li>
-                    <li><strong>Cookies de Sessão</strong>: Verificação das flags <code>Secure</code>, <code>HttpOnly</code> e <code>SameSite</code>.</li>
-                    <li><strong>Arquivos Críticos Expostos</strong>: Procura por arquivos <code>.env</code>, pastas <code>.git</code>, backups (<code>dump.sql</code>, <code>.bak</code>) e arquivos de depuração.</li>
+                    <li>{isEn ? <><strong>Strict-Transport-Security (HSTS)</strong>: mandatory HTTPS enforcement and protection against SSL stripping.</> : <><strong>Strict-Transport-Security (HSTS)</strong>: Forçamento obrigatório de HTTPS e proteção contra SSL Stripping.</>}</li>
+                    <li>{isEn ? <><strong>Content-Security-Policy (CSP)</strong>: robust barriers against Cross-Site Scripting (XSS) attacks.</> : <><strong>Content-Security-Policy (CSP)</strong>: Barreiras robustas contra ataques de Cross-Site Scripting (XSS).</>}</li>
+                    <li>{isEn ? <><strong>X-Frame-Options & X-Content-Type-Options</strong>: essential protections against clickjacking and MIME sniffing.</> : <><strong>X-Frame-Options & X-Content-Type-Options</strong>: Proteções essenciais contra Clickjacking e MIME sniffing.</>}</li>
+                    <li>{isEn ? <><strong>Referrer-Policy & Permissions-Policy</strong>: restricting data leakage on external navigation.</> : <><strong>Referrer-Policy & Permissions-Policy</strong>: Restrição de vazamento de dados em navegações externas.</>}</li>
+                    <li>{isEn ? <><strong>Session Cookies</strong>: checking the <code>Secure</code>, <code>HttpOnly</code> and <code>SameSite</code> flags.</> : <><strong>Cookies de Sessão</strong>: Verificação das flags <code>Secure</code>, <code>HttpOnly</code> e <code>SameSite</code>.</>}</li>
+                    <li>{isEn ? <><strong>Exposed Critical Files</strong>: searching for <code>.env</code> files, <code>.git</code> folders, backups (<code>dump.sql</code>, <code>.bak</code>) and debug files.</> : <><strong>Arquivos Críticos Expostos</strong>: Procura por arquivos <code>.env</code>, pastas <code>.git</code>, backups (<code>dump.sql</code>, <code>.bak</code>) e arquivos de depuração.</>}</li>
                   </ul>
                 </div>
               </div>
@@ -775,23 +811,25 @@ export default function DocsPage() {
                       <Layers className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold">Análise de Dependências (SCA)</h3>
-                      <p className="text-xs text-muted-foreground font-mono">id do serviço: dependency_analyzer</p>
+                      <h3 className="text-lg font-semibold">{isEn ? "Dependency Analysis (SCA)" : "Análise de Dependências (SCA)"}</h3>
+                      <p className="text-xs text-muted-foreground font-mono">{isEn ? "Service ID: dependency_analyzer" : "id do serviço: dependency_analyzer"}</p>
                     </div>
                   </div>
                   <Badge variant="outline" className="border-amber-500/40 text-amber-600 dark:text-amber-400">Software Composition Analysis</Badge>
                 </div>
 
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                  Identifica componentes de software de terceiros, bibliotecas JavaScript e frameworks em execução na aplicação, correlacionando suas versões contra bases públicas de CVE.
+                  {isEn
+                    ? "Identifies third-party software components, JavaScript libraries, and frameworks running in the application, correlating their versions against public CVE databases."
+                    : "Identifica componentes de software de terceiros, bibliotecas JavaScript e frameworks em execução na aplicação, correlacionando suas versões contra bases públicas de CVE."}
                 </p>
 
                 <div className="space-y-2 text-xs">
-                  <span className="font-semibold text-foreground">O que este módulo audita:</span>
+                  <span className="font-semibold text-foreground">{isEn ? "What this module audits:" : "O que este módulo audita:"}</span>
                   <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
-                    <li>Impressões digitais (fingerprints) de bibliotecas frontend (React, jQuery, Lodash, Vue, Angular, Bootstrap).</li>
-                    <li>Mapeamento das versões em uso com vulnerabilidades conhecidas cadastradas no National Vulnerability Database (NVD).</li>
-                    <li>Recomendações da versão mínima segura e atualizada para mitigar cada falha.</li>
+                    <li>{isEn ? "Fingerprints of frontend libraries (React, jQuery, Lodash, Vue, Angular, Bootstrap)." : "Impressões digitais (fingerprints) de bibliotecas frontend (React, jQuery, Lodash, Vue, Angular, Bootstrap)."}</li>
+                    <li>{isEn ? "Mapping of versions in use against known vulnerabilities registered in the National Vulnerability Database (NVD)." : "Mapeamento das versões em uso com vulnerabilidades conhecidas cadastradas no National Vulnerability Database (NVD)."}</li>
+                    <li>{isEn ? "Recommendations for the minimum secure, up-to-date version to mitigate each flaw." : "Recomendações da versão mínima segura e atualizada para mitigar cada falha."}</li>
                   </ul>
                 </div>
               </div>
@@ -807,37 +845,43 @@ export default function DocsPage() {
                 {isEn ? "4. Understanding Scan Metrics & Outputs" : "4. Compreendendo as Métricas e Dados Retornados"}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Toda execução de varredura consolida dados de alto nível (métricas gerais da aplicação) e dados granulares (cada vulnerabilidade individual). Abaixo explicamos detalhadamente o significado de cada métrica:
+                {isEn
+                  ? "Every scan run consolidates high-level data (general application metrics) and granular data (each individual vulnerability). Below we explain in detail what each metric means:"
+                  : "Toda execução de varredura consolida dados de alto nível (métricas gerais da aplicação) e dados granulares (cada vulnerabilidade individual). Abaixo explicamos detalhadamente o significado de cada métrica:"}
               </p>
 
               {/* Tabela de métricas */}
               <div className="rounded-lg border border-border bg-card overflow-hidden">
                 <div className="border-b border-border bg-muted/40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Métricas Globais do Scan
+                  {isEn ? "Global Scan Metrics" : "Métricas Globais do Scan"}
                 </div>
                 <div className="divide-y divide-border/60 text-xs">
                   <div className="p-4 grid gap-1 sm:grid-cols-3">
                     <span className="font-mono font-semibold text-primary">securityScore (0.0 - 100.0)</span>
                     <span className="sm:col-span-2 text-muted-foreground">
-                      Pontuação de saúde e segurança do alvo calculada com base na quantidade e severidade das falhas detectadas. Quanto mais próximo de 100, mais robusta é a postura da aplicação.
+                      {isEn
+                        ? "Health and security score of the target, calculated from the number and severity of detected flaws. The closer to 100, the more robust the application's posture."
+                        : "Pontuação de saúde e segurança do alvo calculada com base na quantidade e severidade das falhas detectadas. Quanto mais próximo de 100, mais robusta é a postura da aplicação."}
                     </span>
                   </div>
                   <div className="p-4 grid gap-1 sm:grid-cols-3">
-                    <span className="font-mono font-semibold text-primary">routesTested (número)</span>
+                    <span className="font-mono font-semibold text-primary">{isEn ? "routesTested (number)" : "routesTested (número)"}</span>
                     <span className="sm:col-span-2 text-muted-foreground">
-                      Quantidade total de rotas, endpoints e páginas que foram navegadas e auditadas durante a sessão de teste.
+                      {isEn
+                        ? "Total number of routes, endpoints, and pages visited and audited during the testing session."
+                        : "Quantidade total de rotas, endpoints e páginas que foram navegadas e auditadas durante a sessão de teste."}
                     </span>
                   </div>
                   <div className="p-4 grid gap-1 sm:grid-cols-3">
-                    <span className="font-mono font-semibold text-primary">Contadores por Severidade</span>
+                    <span className="font-mono font-semibold text-primary">{isEn ? "Severity Counters" : "Contadores por Severidade"}</span>
                     <span className="sm:col-span-2 text-muted-foreground">
-                      Totalização instantânea de falhas divididas em: <strong>criticalCount</strong>, <strong>highCount</strong>, <strong>mediumCount</strong>, <strong>lowCount</strong> e <strong>infoCount</strong>.
+                      {isEn ? <>Instant tally of flaws divided into: <strong>criticalCount</strong>, <strong>highCount</strong>, <strong>mediumCount</strong>, <strong>lowCount</strong> and <strong>infoCount</strong>.</> : <>Totalização instantânea de falhas divididas em: <strong>criticalCount</strong>, <strong>highCount</strong>, <strong>mediumCount</strong>, <strong>lowCount</strong> e <strong>infoCount</strong>.</>}
                     </span>
                   </div>
                   <div className="p-4 grid gap-1 sm:grid-cols-3">
-                    <span className="font-mono font-semibold text-primary">status (estado do scan)</span>
+                    <span className="font-mono font-semibold text-primary">{isEn ? "status (scan state)" : "status (estado do scan)"}</span>
                     <span className="sm:col-span-2 text-muted-foreground">
-                      Ciclo de vida do scan: <code>PENDING</code> (na fila de espera), <code>RUNNING</code> (em execução ativa), <code>COMPLETED</code> (concluído com sucesso) ou <code>FAILED</code> (caso o alvo esteja inacessível).
+                      {isEn ? <>Scan lifecycle: <code>PENDING</code> (queued), <code>RUNNING</code> (actively running), <code>COMPLETED</code> (finished successfully) or <code>FAILED</code> (if the target is unreachable).</> : <>Ciclo de vida do scan: <code>PENDING</code> (na fila de espera), <code>RUNNING</code> (em execução ativa), <code>COMPLETED</code> (concluído com sucesso) ou <code>FAILED</code> (caso o alvo esteja inacessível).</>}
                     </span>
                   </div>
                 </div>
@@ -850,63 +894,77 @@ export default function DocsPage() {
                 {isEn ? "Detailed Fields of Each Vulnerability" : "Campos Detalhados de Cada Vulnerabilidade"}
               </h3>
               <p className="text-sm text-muted-foreground">
-                Cada vulnerabilidade retornada no relatório contém informações precisas para reprodução e remediação:
+                {isEn
+                  ? "Every vulnerability in the report contains precise information for reproduction and remediation:"
+                  : "Cada vulnerabilidade retornada no relatório contém informações precisas para reprodução e remediação:"}
               </p>
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1">
                   <span className="font-mono font-semibold text-primary">title & description</span>
                   <p className="text-muted-foreground">
-                    Nome descritivo e sumário técnico explicando exatamente a natureza do problema e o impacto potencial.
+                    {isEn
+                      ? "A descriptive name and technical summary explaining exactly the nature of the problem and its potential impact."
+                      : "Nome descritivo e sumário técnico explicando exatamente a natureza do problema e o impacto potencial."}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1">
-                  <span className="font-mono font-semibold text-primary">severity (Crítica, Alta, Média, Baixa, Info)</span>
+                  <span className="font-mono font-semibold text-primary">{isEn ? "severity (Critical, High, Medium, Low, Info)" : "severity (Crítica, Alta, Média, Baixa, Info)"}</span>
                   <p className="text-muted-foreground">
-                    Classificação padronizada no CVSS (Common Vulnerability Scoring System) para priorização eficiente.
+                    {isEn
+                      ? "Standardized CVSS (Common Vulnerability Scoring System) classification for efficient prioritization."
+                      : "Classificação padronizada no CVSS (Common Vulnerability Scoring System) para priorização eficiente."}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1">
-                  <span className="font-mono font-semibold text-primary">confidence (Alta, Média, Baixa)</span>
+                  <span className="font-mono font-semibold text-primary">{isEn ? "confidence (High, Medium, Low)" : "confidence (Alta, Média, Baixa)"}</span>
                   <p className="text-muted-foreground">
-                    Grau de certeza de que o achado é uma vulnerabilidade real e não um falso alarme.
+                    {isEn
+                      ? "How certain we are that the finding is a real vulnerability and not a false alarm."
+                      : "Grau de certeza de que o achado é uma vulnerabilidade real e não um falso alarme."}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1">
                   <span className="font-mono font-semibold text-primary">affectedEndpoint</span>
                   <p className="text-muted-foreground">
-                    URL, caminho relativo ou recurso onde a falha foi evidenciada (ex: <code>/api/v1/auth</code>).
+                    {isEn ? <>URL, relative path, or resource where the flaw was observed (e.g. <code>/api/v1/auth</code>).</> : <>URL, caminho relativo ou recurso onde a falha foi evidenciada (ex: <code>/api/v1/auth</code>).</>}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1">
                   <span className="font-mono font-semibold text-primary">evidence</span>
                   <p className="text-muted-foreground">
-                    Trecho de cabeçalho, código de status ou resposta HTTP que comprova a existência da fraqueza.
+                    {isEn
+                      ? "A header snippet, status code, or HTTP response that proves the weakness exists."
+                      : "Trecho de cabeçalho, código de status ou resposta HTTP que comprova a existência da fraqueza."}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1">
                   <span className="font-mono font-semibold text-primary">recommendation</span>
                   <p className="text-muted-foreground">
-                    Orientação clara de segurança com a melhor prática recomendada pela OWASP para sanar a falha.
+                    {isEn
+                      ? "Clear security guidance with the OWASP-recommended best practice to fix the flaw."
+                      : "Orientação clara de segurança com a melhor prática recomendada pela OWASP para sanar a falha."}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1">
                   <span className="font-mono font-semibold text-primary">cveIds & cweId</span>
                   <p className="text-muted-foreground">
-                    Identificadores globais da indústria (ex: CWE-693 para falhas de cabeçalhos de proteção, CVE para falhas conhecidas).
+                    {isEn
+                      ? "Industry-wide identifiers (e.g. CWE-693 for missing protection headers, CVE for known flaws)."
+                      : "Identificadores globais da indústria (ex: CWE-693 para falhas de cabeçalhos de proteção, CVE para falhas conhecidas)."}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1">
                   <span className="font-mono font-semibold text-primary">status</span>
                   <p className="text-muted-foreground">
-                    Estado no ciclo de vida: <code>open</code> (aberta), <code>confirmed</code> (confirmada), <code>false_positive</code> (falso alarme) ou <code>fixed</code> (resolvida).
+                    {isEn ? <>Lifecycle state: <code>open</code>, <code>confirmed</code>, <code>false_positive</code> or <code>fixed</code>.</> : <>Estado no ciclo de vida: <code>open</code> (aberta), <code>confirmed</code> (confirmada), <code>false_positive</code> (falso alarme) ou <code>fixed</code> (resolvida).</>}
                   </p>
                 </div>
               </div>
@@ -919,7 +977,9 @@ export default function DocsPage() {
                   {isEn ? "Real-World Output Examples (by Engine)" : "Exemplos Práticos de Resultados por Serviço"}
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Abaixo você confere exemplos reais de payload e formato dos dados retornados por cada um dos nossos scanners, sem exposição de nenhum código interno do QuackSec:
+                  {isEn
+                    ? "Below are real examples of payloads and data formats returned by each of our scanners, without exposing any internal QuackSec code:"
+                    : "Abaixo você confere exemplos reais de payload e formato dos dados retornados por cada um dos nossos scanners, sem exposição de nenhum código interno do QuackSec:"}
                 </p>
               </div>
 
@@ -928,20 +988,20 @@ export default function DocsPage() {
                 <div className="flex items-center justify-between border-b border-border bg-muted/30 px-4 py-2.5">
                   <div className="flex items-center gap-2">
                     <Lock className="h-4 w-4 text-blue-500" />
-                    <span className="text-xs font-semibold">Exemplo 1: Analisador de Configurações (Security Headers)</span>
+                    <span className="text-xs font-semibold">{isEn ? "Example 1: Configuration Analyzer (Security Headers)" : "Exemplo 1: Analisador de Configurações (Security Headers)"}</span>
                   </div>
                   <Button
                     variant="ghost"
                     size="sm"
                     className="h-6 px-2 text-[10px]"
-                    onClick={() => handleCopy(JSON.stringify(mockConfigResult, null, 2), "json-config")}
+                    onClick={() => handleCopy(JSON.stringify(mockConfigResult(isEn), null, 2), "json-config")}
                   >
                     {copiedKey === "json-config" ? <Check className="h-3 w-3 text-emerald-500 mr-1" /> : <Copy className="h-3 w-3 mr-1" />}
-                    Copiar JSON
+                    {isEn ? "Copy JSON" : "Copiar JSON"}
                   </Button>
                 </div>
                 <div className="p-4 bg-neutral-950 font-mono text-xs text-neutral-200 overflow-x-auto">
-                  <pre><code>{JSON.stringify(mockConfigResult, null, 2)}</code></pre>
+                  <pre><code>{JSON.stringify(mockConfigResult(isEn), null, 2)}</code></pre>
                 </div>
               </div>
 
@@ -950,20 +1010,20 @@ export default function DocsPage() {
                 <div className="flex items-center justify-between border-b border-border bg-muted/30 px-4 py-2.5">
                   <div className="flex items-center gap-2">
                     <Code2 className="h-4 w-4 text-primary" />
-                    <span className="text-xs font-semibold">Exemplo 2: API Scanner (CORS Inseguro com Credenciais)</span>
+                    <span className="text-xs font-semibold">{isEn ? "Example 2: API Scanner (Insecure CORS with Credentials)" : "Exemplo 2: API Scanner (CORS Inseguro com Credenciais)"}</span>
                   </div>
                   <Button
                     variant="ghost"
                     size="sm"
                     className="h-6 px-2 text-[10px]"
-                    onClick={() => handleCopy(JSON.stringify(mockApiResult, null, 2), "json-api")}
+                    onClick={() => handleCopy(JSON.stringify(mockApiResult(isEn), null, 2), "json-api")}
                   >
                     {copiedKey === "json-api" ? <Check className="h-3 w-3 text-emerald-500 mr-1" /> : <Copy className="h-3 w-3 mr-1" />}
-                    Copiar JSON
+                    {isEn ? "Copy JSON" : "Copiar JSON"}
                   </Button>
                 </div>
                 <div className="p-4 bg-neutral-950 font-mono text-xs text-neutral-200 overflow-x-auto">
-                  <pre><code>{JSON.stringify(mockApiResult, null, 2)}</code></pre>
+                  <pre><code>{JSON.stringify(mockApiResult(isEn), null, 2)}</code></pre>
                 </div>
               </div>
 
@@ -972,20 +1032,20 @@ export default function DocsPage() {
                 <div className="flex items-center justify-between border-b border-border bg-muted/30 px-4 py-2.5">
                   <div className="flex items-center gap-2">
                     <Layers className="h-4 w-4 text-amber-500" />
-                    <span className="text-xs font-semibold">Exemplo 3: Análise de Dependências (Biblioteca Frontend com CVE)</span>
+                    <span className="text-xs font-semibold">{isEn ? "Example 3: Dependency Analysis (Frontend Library with CVE)" : "Exemplo 3: Análise de Dependências (Biblioteca Frontend com CVE)"}</span>
                   </div>
                   <Button
                     variant="ghost"
                     size="sm"
                     className="h-6 px-2 text-[10px]"
-                    onClick={() => handleCopy(JSON.stringify(mockDependencyResult, null, 2), "json-dep")}
+                    onClick={() => handleCopy(JSON.stringify(mockDependencyResult(isEn), null, 2), "json-dep")}
                   >
                     {copiedKey === "json-dep" ? <Check className="h-3 w-3 text-emerald-500 mr-1" /> : <Copy className="h-3 w-3 mr-1" />}
-                    Copiar JSON
+                    {isEn ? "Copy JSON" : "Copiar JSON"}
                   </Button>
                 </div>
                 <div className="p-4 bg-neutral-950 font-mono text-xs text-neutral-200 overflow-x-auto">
-                  <pre><code>{JSON.stringify(mockDependencyResult, null, 2)}</code></pre>
+                  <pre><code>{JSON.stringify(mockDependencyResult(isEn), null, 2)}</code></pre>
                 </div>
               </div>
             </section>
@@ -1000,7 +1060,7 @@ export default function DocsPage() {
                 {isEn ? "5. Remediation Plans & Educational AI" : "5. Planos de Correção e Inteligência Artificial"}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Descobrir vulnerabilidades é apenas a primeira metade da jornada de segurança. O verdadeiro valor do <strong>QuackSec</strong> está em fechar o ciclo através da criação de <strong>Planos de Correção</strong> colaborativos, guiados por recomendações inteligentes que ensinam sua equipe a programar com segurança defensiva.
+                {isEn ? <>Discovering vulnerabilities is only the first half of the security journey. The real value of <strong>QuackSec</strong> lies in closing the loop by creating collaborative <strong>Remediation Plans</strong>, guided by intelligent recommendations that teach your team to write defensively secure code.</> : <>Descobrir vulnerabilidades é apenas a primeira metade da jornada de segurança. O verdadeiro valor do <strong>QuackSec</strong> está em fechar o ciclo através da criação de <strong>Planos de Correção</strong> colaborativos, guiados por recomendações inteligentes que ensinam sua equipe a programar com segurança defensiva.</>}
               </p>
 
               {/* Como Funciona o Plano de Correção */}
@@ -1010,8 +1070,8 @@ export default function DocsPage() {
                     <Activity className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-semibold">Como Criar e Gerenciar um Plano de Correção</h3>
-                    <p className="text-xs text-muted-foreground">Do diagnóstico à resolução definitiva das vulnerabilidades</p>
+                    <h3 className="text-base font-semibold">{isEn ? "How to Create and Manage a Remediation Plan" : "Como Criar e Gerenciar um Plano de Correção"}</h3>
+                    <p className="text-xs text-muted-foreground">{isEn ? "From diagnosis to definitive vulnerability resolution" : "Do diagnóstico à resolução definitiva das vulnerabilidades"}</p>
                   </div>
                 </div>
 
@@ -1019,40 +1079,42 @@ export default function DocsPage() {
                   <div className="rounded-lg border border-border/70 bg-muted/20 p-3 space-y-1.5">
                     <span className="font-semibold text-foreground flex items-center gap-1.5">
                       <span className="flex h-5 w-5 items-center justify-center rounded bg-primary/20 text-primary font-mono text-[11px]">1</span>
-                      Triagem de Vulnerabilidades
+                      {isEn ? "Vulnerability Triage" : "Triagem de Vulnerabilidades"}
                     </span>
                     <p className="text-muted-foreground leading-relaxed">
-                      Na página <strong>Vulnerabilidades</strong>, filtre por severidade (Crítica, Alta) e selecione os achados que demandam ação imediata.
+                      {isEn ? <>On the <strong>Vulnerabilities</strong> page, filter by severity (Critical, High) and select the findings that need immediate action.</> : <>Na página <strong>Vulnerabilidades</strong>, filtre por severidade (Crítica, Alta) e selecione os achados que demandam ação imediata.</>}
                     </p>
                   </div>
 
                   <div className="rounded-lg border border-border/70 bg-muted/20 p-3 space-y-1.5">
                     <span className="font-semibold text-foreground flex items-center gap-1.5">
                       <span className="flex h-5 w-5 items-center justify-center rounded bg-primary/20 text-primary font-mono text-[11px]">2</span>
-                      Agrupamento em Lote
+                      {isEn ? "Batch Grouping" : "Agrupamento em Lote"}
                     </span>
                     <p className="text-muted-foreground leading-relaxed">
-                      Clique em <strong>Criar Plano de Correção</strong>, defina um título descritivo (ex: <em>&ldquo;Sprint 14: Hardening de API&rdquo;</em>) e uma data de entrega.
+                      {isEn ? <>Click <strong>Create Remediation Plan</strong>, set a descriptive title (e.g. <em>&ldquo;Sprint 14: API Hardening&rdquo;</em>) and a due date.</> : <>Clique em <strong>Criar Plano de Correção</strong>, defina um título descritivo (ex: <em>&ldquo;Sprint 14: Hardening de API&rdquo;</em>) e uma data de entrega.</>}
                     </p>
                   </div>
 
                   <div className="rounded-lg border border-border/70 bg-muted/20 p-3 space-y-1.5">
                     <span className="font-semibold text-foreground flex items-center gap-1.5">
                       <span className="flex h-5 w-5 items-center justify-center rounded bg-primary/20 text-primary font-mono text-[11px]">3</span>
-                      Aplicação dos Patches com IA
+                      {isEn ? "AI-Assisted Patch Application" : "Aplicação dos Patches com IA"}
                     </span>
                     <p className="text-muted-foreground leading-relaxed">
-                      Utilize as correções geradas pela IA para aplicar as alterações recomendadas no código-fonte ou no servidor web.
+                      {isEn
+                        ? "Use AI-generated fixes to apply the recommended changes in your source code or web server."
+                        : "Utilize as correções geradas pela IA para aplicar as alterações recomendadas no código-fonte ou no servidor web."}
                     </p>
                   </div>
 
                   <div className="rounded-lg border border-border/70 bg-muted/20 p-3 space-y-1.5">
                     <span className="font-semibold text-foreground flex items-center gap-1.5">
                       <span className="flex h-5 w-5 items-center justify-center rounded bg-primary/20 text-primary font-mono text-[11px]">4</span>
-                      Validação via Re-scan
+                      {isEn ? "Validation via Re-scan" : "Validação via Re-scan"}
                     </span>
                     <p className="text-muted-foreground leading-relaxed">
-                      Execute um novo scan para que a plataforma confirme a resolução e atualize o <strong>Security Score</strong> automaticamente.
+                      {isEn ? <>Run a new scan so the platform can confirm the resolution and update the <strong>Security Score</strong> automatically.</> : <>Execute um novo scan para que a plataforma confirme a resolução e atualize o <strong>Security Score</strong> automaticamente.</>}
                     </p>
                   </div>
                 </div>
@@ -1063,15 +1125,15 @@ export default function DocsPage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <Badge variant="outline" className="border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[10px]">
-                          Em Andamento
+                          {isEn ? "In Progress" : "Em Andamento"}
                         </Badge>
-                        <span className="text-xs font-semibold text-foreground">Plano: Hardening de Produção & Headers (Sprint 12)</span>
+                        <span className="text-xs font-semibold text-foreground">{isEn ? "Plan: Production & Headers Hardening (Sprint 12)" : "Plano: Hardening de Produção & Headers (Sprint 12)"}</span>
                       </div>
-                      <p className="text-[11px] text-muted-foreground mt-0.5">Prazo de entrega: 15 de Dezembro • Responsável: Equipe Backend</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5">{isEn ? "Due date: December 15 • Owner: Backend Team" : "Prazo de entrega: 15 de Dezembro • Responsável: Equipe Backend"}</p>
                     </div>
                     <div className="text-right">
-                      <span className="font-mono text-xs font-bold text-primary">67% Concluído</span>
-                      <p className="text-[10px] text-muted-foreground">2 de 3 tarefas resolvidas</p>
+                      <span className="font-mono text-xs font-bold text-primary">{isEn ? "67% Complete" : "67% Concluído"}</span>
+                      <p className="text-[10px] text-muted-foreground">{isEn ? "2 of 3 tasks resolved" : "2 de 3 tarefas resolvidas"}</p>
                     </div>
                   </div>
 
@@ -1091,7 +1153,7 @@ export default function DocsPage() {
                         </div>
                       </div>
                       <Badge variant="outline" className="border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[10px]">
-                        Resolvida
+                        {isEn ? "Resolved" : "Resolvida"}
                       </Badge>
                     </div>
 
@@ -1104,7 +1166,7 @@ export default function DocsPage() {
                         </div>
                       </div>
                       <Badge variant="outline" className="border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[10px]">
-                        Resolvida
+                        {isEn ? "Resolved" : "Resolvida"}
                       </Badge>
                     </div>
 
@@ -1113,11 +1175,11 @@ export default function DocsPage() {
                         <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0" />
                         <div>
                           <p className="font-medium text-foreground">Vulnerable jQuery Version Detected (CVE-2020-11022)</p>
-                          <span className="text-[10px] text-muted-foreground">dependency_analyzer • Atualização para 3.5.0 pendente</span>
+                          <span className="text-[10px] text-muted-foreground">{isEn ? "dependency_analyzer • Update to 3.5.0 pending" : "dependency_analyzer • Atualização para 3.5.0 pendente"}</span>
                         </div>
                       </div>
                       <Badge variant="outline" className="border-amber-500/30 text-amber-600 dark:text-amber-400 text-[10px]">
-                        Pendente
+                        {isEn ? "Pending" : "Pendente"}
                       </Badge>
                     </div>
                   </div>
@@ -1131,51 +1193,61 @@ export default function DocsPage() {
                 {isEn ? "Task Lifecycle & Risk Management" : "Ciclo de Vida das Tarefas e Gestão de Risco"}
               </h3>
               <p className="text-sm text-muted-foreground">
-                Nem toda vulnerabilidade pode ser corrigida instantaneamente com uma linha de código. Para permitir flexibilidade técnica com governança, cada item de um plano suporta 4 estados formais:
+                {isEn
+                  ? "Not every vulnerability can be fixed instantly with a single line of code. To allow technical flexibility with governance, each plan item supports 4 formal states:"
+                  : "Nem toda vulnerabilidade pode ser corrigida instantaneamente com uma linha de código. Para permitir flexibilidade técnica com governança, cada item de um plano suporta 4 estados formais:"}
               </p>
 
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <Badge variant="outline" className="border-amber-500/40 text-amber-600 dark:text-amber-400">
-                      Pendente (Pending)
+                      {isEn ? "Pending" : "Pendente (Pending)"}
                     </Badge>
                   </div>
                   <p className="text-muted-foreground leading-relaxed">
-                    Estado inicial de uma falha adicionada ao plano. Indica que a equipe técnica está ciente do risco e a tarefa está aguardando implementação ou revisão.
+                    {isEn
+                      ? "The initial state of a flaw added to the plan. It means the technical team is aware of the risk and the task is awaiting implementation or review."
+                      : "Estado inicial de uma falha adicionada ao plano. Indica que a equipe técnica está ciente do risco e a tarefa está aguardando implementação ou revisão."}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <Badge variant="outline" className="border-emerald-500/40 text-emerald-600 dark:text-emerald-400">
-                      Resolvida (Resolved)
+                      {isEn ? "Resolved" : "Resolvida (Resolved)"}
                     </Badge>
                   </div>
                   <p className="text-muted-foreground leading-relaxed">
-                    A correção foi aplicada no ambiente. Quando um novo scan valida a ausência da vulnerabilidade, ela é promovida a resolvida e melhora o score da aplicação.
+                    {isEn
+                      ? "The fix has been applied in the environment. When a new scan verifies that the vulnerability is gone, it is marked as resolved and the application's score improves."
+                      : "A correção foi aplicada no ambiente. Quando um novo scan valida a ausência da vulnerabilidade, ela é promovida a resolvida e melhora o score da aplicação."}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <Badge variant="outline" className="border-blue-500/40 text-blue-600 dark:text-blue-400">
-                      Falso Positivo (False Positive)
+                      {isEn ? "False Positive" : "Falso Positivo (False Positive)"}
                     </Badge>
                   </div>
                   <p className="text-muted-foreground leading-relaxed">
-                    Quando o time de segurança avalia que o apontamento não representa um perigo real devido a controles compensatórios (ex: firewall ou WAF externo).
+                    {isEn
+                      ? "When the security team determines that the finding does not represent a real danger due to compensating controls (e.g. an external firewall or WAF)."
+                      : "Quando o time de segurança avalia que o apontamento não representa um perigo real devido a controles compensatórios (ex: firewall ou WAF externo)."}
                   </p>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-3 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <Badge variant="outline" className="border-purple-500/40 text-purple-600 dark:text-purple-400">
-                      Risco Aceito (Risk Accepted)
+                      {isEn ? "Risk Accepted" : "Risco Aceito (Risk Accepted)"}
                     </Badge>
                   </div>
                   <p className="text-muted-foreground leading-relaxed">
-                    Formalização documentada de que a organização reconhece a fraqueza, mas opta por não alterá-la no momento por razões arquiteturais ou dependência legada.
+                    {isEn
+                      ? "Documented formalization that the organization acknowledges the weakness but chooses not to change it at this time for architectural reasons or legacy dependencies."
+                      : "Formalização documentada de que a organização reconhece a fraqueza, mas opta por não alterá-la no momento por razões arquiteturais ou dependência legada."}
                   </p>
                 </div>
               </div>
@@ -1188,7 +1260,7 @@ export default function DocsPage() {
                 {isEn ? "How the Educational AI Works" : "Como Funciona a Inteligência Artificial Educativa"}
               </h3>
               <p className="text-sm text-muted-foreground">
-                O QuackSec não utiliza IA para apenas reescrever definições genéricas de CVEs. Nosso assistente atua como um <strong>mentor sênior de segurança</strong> ao lado do desenvolvedor:
+                {isEn ? <>QuackSec doesn&apos;t use AI just to rewrite generic CVE definitions. Our assistant acts as a <strong>senior security mentor</strong> alongside the developer:</> : <>O QuackSec não utiliza IA para apenas reescrever definições genéricas de CVEs. Nosso assistente atua como um <strong>mentor sênior de segurança</strong> ao lado do desenvolvedor:</>}
               </p>
 
               <div className="grid gap-3 sm:grid-cols-3 text-xs">
@@ -1196,9 +1268,11 @@ export default function DocsPage() {
                   <div className="flex h-7 w-7 items-center justify-center rounded bg-primary/10 text-primary">
                     <BookOpen className="h-4 w-4" />
                   </div>
-                  <h4 className="font-semibold text-foreground">Diagnóstico Didático</h4>
+                  <h4 className="font-semibold text-foreground">{isEn ? "Clear Diagnosis" : "Diagnóstico Didático"}</h4>
                   <p className="text-muted-foreground leading-relaxed">
-                    Explica a mecânica da falha em linguagem direta, sem jargões desnecessários, destacando a causa-raiz no código.
+                    {isEn
+                      ? "Explains how the flaw works in plain language, without unnecessary jargon, highlighting the root cause in the code."
+                      : "Explica a mecânica da falha em linguagem direta, sem jargões desnecessários, destacando a causa-raiz no código."}
                   </p>
                 </div>
 
@@ -1206,9 +1280,11 @@ export default function DocsPage() {
                   <div className="flex h-7 w-7 items-center justify-center rounded bg-rose-500/10 text-rose-600 dark:text-rose-400">
                     <ShieldAlert className="h-4 w-4" />
                   </div>
-                  <h4 className="font-semibold text-foreground">Simulação de Impacto</h4>
+                  <h4 className="font-semibold text-foreground">{isEn ? "Impact Simulation" : "Simulação de Impacto"}</h4>
                   <p className="text-muted-foreground leading-relaxed">
-                    Demonstra como um invasor exploraria o vetor em um cenário real (ex: sequestro de sessão por cookie inseguro).
+                    {isEn
+                      ? "Demonstrates how an attacker would exploit the vector in a real scenario (e.g. session hijacking through an insecure cookie)."
+                      : "Demonstra como um invasor exploraria o vetor em um cenário real (ex: sequestro de sessão por cookie inseguro)."}
                   </p>
                 </div>
 
@@ -1218,7 +1294,9 @@ export default function DocsPage() {
                   </div>
                   <h4 className="font-semibold text-foreground">Auto-Fix Patch</h4>
                   <p className="text-muted-foreground leading-relaxed">
-                    Gera snippets de código prontos para copiar e colar para o seu framework e servidor específico.
+                    {isEn
+                      ? "Generates ready-to-copy-and-paste code snippets for your specific framework and server."
+                      : "Gera snippets de código prontos para copiar e colar para o seu framework e servidor específico."}
                   </p>
                 </div>
               </div>
@@ -1230,7 +1308,9 @@ export default function DocsPage() {
                 {isEn ? "AI Code Fix Examples by Framework" : "Exemplos de Correção por Framework e Servidor"}
               </h3>
               <p className="text-sm text-muted-foreground">
-                Confira como aplicar as mitigações recomendadas nos frameworks mais populares do mercado:
+                {isEn
+                  ? "See how to apply the recommended mitigations in the most popular frameworks:"
+                  : "Confira como aplicar as mitigações recomendadas nos frameworks mais populares do mercado:"}
               </p>
 
               <Tabs defaultValue="nextjs-headers" className="w-full">
@@ -1239,7 +1319,7 @@ export default function DocsPage() {
                   <TabsTrigger value="express-headers" className="text-xs">Express / Node.js</TabsTrigger>
                   <TabsTrigger value="nginx-headers" className="text-xs">Nginx</TabsTrigger>
                   <TabsTrigger value="fastapi-headers" className="text-xs">FastAPI / Python</TabsTrigger>
-                  <TabsTrigger value="deps-fix" className="text-xs">Dependências (SCA)</TabsTrigger>
+                  <TabsTrigger value="deps-fix" className="text-xs">{isEn ? "Dependencies (SCA)" : "Dependências (SCA)"}</TabsTrigger>
                 </TabsList>
 
                 {/* Next.js */}
@@ -1247,7 +1327,7 @@ export default function DocsPage() {
                   <div className="rounded-lg border border-border bg-card p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-foreground">
-                        Configuração de Cabeçalhos de Segurança (next.config.ts)
+                        {isEn ? "Security Headers Configuration (next.config.ts)" : "Configuração de Cabeçalhos de Segurança (next.config.ts)"}
                       </span>
                       <Button
                         variant="ghost"
@@ -1256,14 +1336,14 @@ export default function DocsPage() {
                         onClick={() => handleCopy(nextjsFixSnippet, "snippet-nextjs")}
                       >
                         {copiedKey === "snippet-nextjs" ? <Check className="h-3 w-3 text-emerald-500 mr-1" /> : <Copy className="h-3 w-3 mr-1" />}
-                        Copiar
+                        {isEn ? "Copy" : "Copiar"}
                       </Button>
                     </div>
                     <div className="rounded bg-neutral-950 p-3 font-mono text-xs text-neutral-200 overflow-x-auto">
                       <pre><code>{nextjsFixSnippet}</code></pre>
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                      * Este bloco adiciona HSTS, proteção contra Clickjacking (SAMEORIGIN), MIME sniffing e define a política de Content-Security-Policy recomendada.
+                      {isEn ? "* This block adds HSTS, Clickjacking protection (SAMEORIGIN), MIME sniffing protection, and sets the recommended Content-Security-Policy." : "* Este bloco adiciona HSTS, proteção contra Clickjacking (SAMEORIGIN), MIME sniffing e define a política de Content-Security-Policy recomendada."}
                     </p>
                   </div>
                 </TabsContent>
@@ -1273,7 +1353,7 @@ export default function DocsPage() {
                   <div className="rounded-lg border border-border bg-card p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-foreground">
-                        Proteção Global de Headers e CORS Restrito (Express + Helmet)
+                        {isEn ? "Global Header Protection and Restricted CORS (Express + Helmet)" : "Proteção Global de Headers e CORS Restrito (Express + Helmet)"}
                       </span>
                       <Button
                         variant="ghost"
@@ -1282,7 +1362,7 @@ export default function DocsPage() {
                         onClick={() => handleCopy(expressFixSnippet, "snippet-express")}
                       >
                         {copiedKey === "snippet-express" ? <Check className="h-3 w-3 text-emerald-500 mr-1" /> : <Copy className="h-3 w-3 mr-1" />}
-                        Copiar
+                        {isEn ? "Copy" : "Copiar"}
                       </Button>
                     </div>
                     <div className="rounded bg-neutral-950 p-3 font-mono text-xs text-neutral-200 overflow-x-auto">
@@ -1296,7 +1376,7 @@ export default function DocsPage() {
                   <div className="rounded-lg border border-border bg-card p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-foreground">
-                        Hardening do Bloco Server no Nginx (nginx.conf)
+                        {isEn ? "Nginx Server Block Hardening (nginx.conf)" : "Hardening do Bloco Server no Nginx (nginx.conf)"}
                       </span>
                       <Button
                         variant="ghost"
@@ -1305,7 +1385,7 @@ export default function DocsPage() {
                         onClick={() => handleCopy(nginxFixSnippet, "snippet-nginx")}
                       >
                         {copiedKey === "snippet-nginx" ? <Check className="h-3 w-3 text-emerald-500 mr-1" /> : <Copy className="h-3 w-3 mr-1" />}
-                        Copiar
+                        {isEn ? "Copy" : "Copiar"}
                       </Button>
                     </div>
                     <div className="rounded bg-neutral-950 p-3 font-mono text-xs text-neutral-200 overflow-x-auto">
@@ -1319,7 +1399,7 @@ export default function DocsPage() {
                   <div className="rounded-lg border border-border bg-card p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-foreground">
-                        Proteção de Cabeçalhos e CORS em Python (FastAPI)
+                        {isEn ? "Header and CORS Protection in Python (FastAPI)" : "Proteção de Cabeçalhos e CORS em Python (FastAPI)"}
                       </span>
                       <Button
                         variant="ghost"
@@ -1328,7 +1408,7 @@ export default function DocsPage() {
                         onClick={() => handleCopy(fastApiFixSnippet, "snippet-fastapi")}
                       >
                         {copiedKey === "snippet-fastapi" ? <Check className="h-3 w-3 text-emerald-500 mr-1" /> : <Copy className="h-3 w-3 mr-1" />}
-                        Copiar
+                        {isEn ? "Copy" : "Copiar"}
                       </Button>
                     </div>
                     <div className="rounded bg-neutral-950 p-3 font-mono text-xs text-neutral-200 overflow-x-auto">
@@ -1341,10 +1421,10 @@ export default function DocsPage() {
                 <TabsContent value="deps-fix" className="pt-2">
                   <div className="rounded-lg border border-border bg-card p-4 space-y-3">
                     <span className="text-xs font-semibold text-foreground">
-                      Resolução de Vulnerabilidades em Dependências de Terceiros
+                      {isEn ? "Resolving Vulnerabilities in Third-Party Dependencies" : "Resolução de Vulnerabilidades em Dependências de Terceiros"}
                     </span>
                     <div className="space-y-2 text-xs text-muted-foreground">
-                      <p>Para corrigir CVEs detectadas no módulo <code>dependency_analyzer</code>:</p>
+                      <p>{isEn ? <>To fix CVEs detected by the <code>dependency_analyzer</code> module:</> : <>Para corrigir CVEs detectadas no módulo <code>dependency_analyzer</code>:</>}</p>
                       <div className="rounded bg-neutral-950 p-3 font-mono text-xs text-neutral-200 space-y-2">
                         <p className="text-neutral-400"># Em projetos Node.js / NPM:</p>
                         <code>$ npm audit fix</code>
@@ -1372,24 +1452,34 @@ export default function DocsPage() {
               <div className="space-y-3 pt-2">
                 {[
                   {
-                    q: "O scan do QuackSec pode prejudicar ou derrubar minha aplicação em produção?",
-                    a: "Não. Todos os scanners operam de modo não-destrutivo (non-destructive testing) e com controle rigoroso de concorrência e taxa de requisições. O objetivo é auditar posturas e respostas públicas, e não aplicar ataques de negação de serviço (DoS).",
+                    q: isEn ? "Can a QuackSec scan harm or take down my production application?" : "O scan do QuackSec pode prejudicar ou derrubar minha aplicação em produção?",
+                    a: isEn
+                      ? "No. All scanners operate in non-destructive mode (non-destructive testing) with strict control over concurrency and request rate. The goal is to audit public postures and responses, not to launch denial-of-service (DoS) attacks."
+                      : "Não. Todos os scanners operam de modo não-destrutivo (non-destructive testing) e com controle rigoroso de concorrência e taxa de requisições. O objetivo é auditar posturas e respostas públicas, e não aplicar ataques de negação de serviço (DoS).",
                   },
                   {
-                    q: "Por que meu domínio não foi validado após adicionar o registro DNS?",
-                    a: "Provedores de DNS podem levar de alguns minutos até algumas horas para propagar novos registros TXT mundialmente. Utilize o comando 'dig TXT _quacksec-challenge.seudominio.com +short' no terminal para conferir se seu provedor já está respondendo com o token antes de clicar em Confirmar.",
+                    q: isEn ? "Why wasn't my domain verified after I added the DNS record?" : "Por que meu domínio não foi validado após adicionar o registro DNS?",
+                    a: isEn
+                      ? "DNS providers can take anywhere from a few minutes to several hours to propagate new TXT records worldwide. Use the command 'dig TXT _quacksec-challenge.seudominio.com +short' in the terminal to check whether your provider is already responding with the token before clicking Confirm."
+                      : "Provedores de DNS podem levar de alguns minutos até algumas horas para propagar novos registros TXT mundialmente. Utilize o comando 'dig TXT _quacksec-challenge.seudominio.com +short' no terminal para conferir se seu provedor já está respondendo com o token antes de clicar em Confirmar.",
                   },
                   {
-                    q: "Posso escanear URLs locais (ex: localhost ou 127.0.0.1)?",
-                    a: "Por motivos éticos e proteções rigorosas contra Server-Side Request Forgery (SSRF), o QuackSec bloqueia endereços de loopback, IPs privados e metadados de nuvem em ambientes produtivos.",
+                    q: isEn ? "Can I scan local URLs (e.g. localhost or 127.0.0.1)?" : "Posso escanear URLs locais (ex: localhost ou 127.0.0.1)?",
+                    a: isEn
+                      ? "For ethical reasons and strict protections against Server-Side Request Forgery (SSRF), QuackSec blocks loopback addresses, private IPs, and cloud metadata in production environments."
+                      : "Por motivos éticos e proteções rigorosas contra Server-Side Request Forgery (SSRF), o QuackSec bloqueia endereços de loopback, IPs privados e metadados de nuvem em ambientes produtivos.",
                   },
                   {
-                    q: "Quantos domínios posso cadastrar na minha conta?",
-                    a: "Por padrão, cada conta de usuário pode gerenciar até 5 domínios verificados simultaneamente. As verificações têm validade de 30 dias com renovação automática periódica.",
+                    q: isEn ? "How many domains can I register on my account?" : "Quantos domínios posso cadastrar na minha conta?",
+                    a: isEn
+                      ? "By default, each user account can manage up to 5 verified domains at the same time. Verifications are valid for 30 days with automatic periodic renewal."
+                      : "Por padrão, cada conta de usuário pode gerenciar até 5 domínios verificados simultaneamente. As verificações têm validade de 30 dias com renovação automática periódica.",
                   },
                   {
-                    q: "O que significa marcar uma vulnerabilidade como 'Falso Positivo'?",
-                    a: "Se sua equipe verificar que um apontamento não oferece risco real no contexto da sua arquitetura, você pode marcar a falha como 'Falso Positivo'. O status será registrado para auditoria e o item não reduzirá a pontuação de segurança do alvo.",
+                    q: isEn ? "What does marking a vulnerability as 'False Positive' mean?" : "O que significa marcar uma vulnerabilidade como 'Falso Positivo'?",
+                    a: isEn
+                      ? "If your team verifies that a finding poses no real risk in the context of your architecture, you can mark the flaw as 'False Positive'. The status is recorded for audit purposes and the item will not reduce the target's security score."
+                      : "Se sua equipe verificar que um apontamento não oferece risco real no contexto da sua arquitetura, você pode marcar a falha como 'Falso Positivo'. O status será registrado para auditoria e o item não reduzirá a pontuação de segurança do alvo.",
                   },
                 ].map((item, i) => (
                   <div key={i} className="rounded-lg border border-border bg-card p-4 space-y-1.5">
@@ -1412,29 +1502,31 @@ export default function DocsPage() {
                 {isEn ? "Quick Security Posture Checklist" : "Checklist Rápido de Postura de Segurança"}
               </h3>
               <p className="text-sm text-muted-foreground">
-                Recomendações fundamentais para garantir que sua aplicação atinja a pontuação máxima de segurança:
+                {isEn
+                  ? "Essential recommendations to help your application achieve the highest security score:"
+                  : "Recomendações fundamentais para garantir que sua aplicação atinja a pontuação máxima de segurança:"}
               </p>
 
               <div className="rounded-lg border border-border bg-card p-4 space-y-2.5 text-xs">
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
-                  <span>Configure cabeçalhos HSTS com pelo menos 1 ano de validade e a flag <code>includeSubDomains</code>.</span>
+                  <span>{isEn ? <>Configure HSTS headers with at least one year of validity and the <code>includeSubDomains</code> flag.</> : <>Configure cabeçalhos HSTS com pelo menos 1 ano de validade e a flag <code>includeSubDomains</code>.</>}</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
-                  <span>Implemente uma política Content-Security-Policy (CSP) sem a diretiva <code>unsafe-inline</code>.</span>
+                  <span>{isEn ? <>Implement a Content-Security-Policy (CSP) without the <code>unsafe-inline</code> directive.</> : <>Implemente uma política Content-Security-Policy (CSP) sem a diretiva <code>unsafe-inline</code>.</>}</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
-                  <span>Certifique-se de que nenhum arquivo oculto como <code>.env</code> ou <code>.git</code> esteja acessível via HTTP.</span>
+                  <span>{isEn ? <>Make sure no hidden file such as <code>.env</code> or <code>.git</code> is accessible over HTTP.</> : <>Certifique-se de que nenhum arquivo oculto como <code>.env</code> ou <code>.git</code> esteja acessível via HTTP.</>}</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
-                  <span>Adicione as flags <code>HttpOnly</code>, <code>Secure</code> e <code>SameSite=Lax</code> em todos os cookies de autenticação.</span>
+                  <span>{isEn ? <>Add the <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite=Lax</code> flags to all authentication cookies.</> : <>Adicione as flags <code>HttpOnly</code>, <code>Secure</code> e <code>SameSite=Lax</code> em todos os cookies de autenticação.</>}</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
-                  <span>Mantenha dependências frontend e pacotes NPM auditados e atualizados nas versões estáveis mais recentes.</span>
+                  <span>{isEn ? "Keep frontend dependencies and NPM packages audited and updated to the latest stable versions." : "Mantenha dependências frontend e pacotes NPM auditados e atualizados nas versões estáveis mais recentes."}</span>
                 </div>
               </div>
             </section>
@@ -1446,50 +1538,70 @@ export default function DocsPage() {
 }
 
 // Exemplos realistas e limpos de resultado para exibição na documentação
-const mockConfigResult = {
+const mockConfigResult = (en: boolean) => ({
   id: "vuln-cfg-01",
   title: "Strict-Transport-Security (HSTS) Header Missing",
-  description: "A aplicação não envia o cabeçalho HSTS, permitindo potenciais ataques de downgrade de conexão (SSL Stripping).",
+  description: en
+    ? "The application does not send the HSTS header, allowing potential connection downgrade attacks (SSL stripping)."
+    : "A aplicação não envia o cabeçalho HSTS, permitindo potenciais ataques de downgrade de conexão (SSL Stripping).",
   severity: "high",
   confidence: "high",
   module: "config_analyzer",
-  affectedEndpoint: "https://exemplo.com/",
-  evidence: "HTTP/1.1 200 OK — Cabeçalho 'Strict-Transport-Security' ausente na resposta.",
-  recommendation: "Adicione o cabeçalho 'Strict-Transport-Security: max-age=31536000; includeSubDomains' no servidor web.",
+  affectedEndpoint: en ? "https://example.com/" : "https://exemplo.com/",
+  evidence: en
+    ? "HTTP/1.1 200 OK — 'Strict-Transport-Security' header missing from the response."
+    : "HTTP/1.1 200 OK — Cabeçalho 'Strict-Transport-Security' ausente na resposta.",
+  recommendation: en
+    ? "Add the 'Strict-Transport-Security: max-age=31536000; includeSubDomains' header on the web server."
+    : "Adicione o cabeçalho 'Strict-Transport-Security: max-age=31536000; includeSubDomains' no servidor web.",
   cveIds: [],
   cweId: "CWE-319",
   status: "open",
-};
+});
 
-const mockApiResult = {
+const mockApiResult = (en: boolean) => ({
   id: "vuln-api-02",
   title: "Permissive CORS Policy with Credentials Allowed",
-  description: "O endpoint de API reflete origens arbitrárias com o cabeçalho Access-Control-Allow-Credentials habilitado.",
+  description: en
+    ? "The API endpoint reflects arbitrary origins with the Access-Control-Allow-Credentials header enabled."
+    : "O endpoint de API reflete origens arbitrárias com o cabeçalho Access-Control-Allow-Credentials habilitado.",
   severity: "critical",
   confidence: "high",
   module: "api_scanner",
-  affectedEndpoint: "https://exemplo.com/api/v1/user/profile",
+  affectedEndpoint: en
+    ? "https://example.com/api/v1/user/profile"
+    : "https://exemplo.com/api/v1/user/profile",
   evidence: "Origin: https://evil.com -> Access-Control-Allow-Origin: https://evil.com & Access-Control-Allow-Credentials: true",
-  recommendation: "Restrinja o cabeçalho Access-Control-Allow-Origin para uma lista estrita de domínios confiáveis.",
+  recommendation: en
+    ? "Restrict the Access-Control-Allow-Origin header to a strict list of trusted domains."
+    : "Restrinja o cabeçalho Access-Control-Allow-Origin para uma lista estrita de domínios confiáveis.",
   cveIds: [],
   cweId: "CWE-346",
   status: "open",
-};
+});
 
-const mockDependencyResult = {
+const mockDependencyResult = (en: boolean) => ({
   id: "vuln-dep-03",
   title: "Vulnerable jQuery Version Detected (XSS in jQuery.htmlPrefilter)",
-  description: "A versão 3.4.1 do jQuery em execução no cliente possui vulnerabilidade conhecida de Cross-Site Scripting.",
+  description: en
+    ? "jQuery 3.4.1 running on the client has a known Cross-Site Scripting vulnerability."
+    : "A versão 3.4.1 do jQuery em execução no cliente possui vulnerabilidade conhecida de Cross-Site Scripting.",
   severity: "medium",
   confidence: "high",
   module: "dependency_analyzer",
-  affectedEndpoint: "https://exemplo.com/assets/js/vendor.js",
-  evidence: "Identificado 'jQuery v3.4.1' em execução nos scripts carregados pela página.",
-  recommendation: "Atualize o pacote jQuery para a versão 3.5.0 ou superior para eliminar a CVE.",
+  affectedEndpoint: en
+    ? "https://example.com/assets/js/vendor.js"
+    : "https://exemplo.com/assets/js/vendor.js",
+  evidence: en
+    ? "Detected 'jQuery v3.4.1' in the scripts loaded by the page."
+    : "Identificado 'jQuery v3.4.1' em execução nos scripts carregados pela página.",
+  recommendation: en
+    ? "Update the jQuery package to version 3.5.0 or later to eliminate the CVE."
+    : "Atualize o pacote jQuery para a versão 3.5.0 ou superior para eliminar a CVE.",
   cveIds: ["CVE-2020-11022", "CVE-2020-11023"],
   cweId: "CWE-79",
   status: "open",
-};
+});
 
 const nextjsFixSnippet = `// next.config.ts
 import type { NextConfig } from "next";
