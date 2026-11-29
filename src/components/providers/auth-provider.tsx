@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { getApiUrl, refreshSession } from "@/lib/api";
+import { api, getApiUrl, refreshSession } from "@/lib/api";
 
 interface User {
   id: string;
@@ -104,19 +104,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const register = async (name: string, email: string, password: string) => {
-    const response = await fetch(`${getApiUrl()}/auth/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ name, email, password }),
-    });
-
-    if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.message || "Erro ao registrar");
-    }
-
-    const data = await response.json();
+    const data = await api.register({ name, email, password });
     document.cookie = `access_token=${data.accessToken}; path=/; max-age=900; SameSite=Lax`;
     document.cookie = `refresh_token=${data.refreshToken}; path=/; max-age=604800; SameSite=Lax`;
     setUser(data.user);

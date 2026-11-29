@@ -17,7 +17,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { useResendCountdown } from "@/lib/use-resend-countdown";
 import { api, ApiError, isConnectionError } from "@/lib/api";
 
-type Status = "verifying" | "success" | "error";
+type Status = "verifying" | "code" | "success" | "error";
 
 function VerifyEmailContent() {
   const t = useTranslations();
@@ -29,16 +29,20 @@ function VerifyEmailContent() {
   const { secondsLeft, start } = useResendCountdown();
   const defaultEmail = emailFromQuery || user?.pendingEmail || user?.email || "";
 
-  const [status, setStatus] = useState<Status>(token ? "verifying" : "error");
+  // Sem ?token, o objetivo é digitar o código — não é um link inválido.
+  const [status, setStatus] = useState<Status>(token ? "verifying" : "code");
   const [verifiedEmail, setVerifiedEmail] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string | null>(
-    token ? null : t("emailVerification.missingToken")
-  );
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [email, setEmail] = useState(emailFromQuery);
   const [code, setCode] = useState("");
   const [verifyingCode, setVerifyingCode] = useState(false);
   const [codeError, setCodeError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [showChangeEmail, setShowChangeEmail] = useState(false);
+  const [newEmail, setNewEmail] = useState("");
+  const [changePassword, setChangePassword] = useState("");
+  const [changingEmail, setChangingEmail] = useState(false);
+  const [changeError, setChangeError] = useState<string | null>(null);
   const started = useRef(false);
 
   useEffect(() => {
@@ -119,6 +123,40 @@ function VerifyEmailContent() {
     }
   };
 
+  const handleChangeEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setChangingEmail(true);
+    setChangeError(null);
+    try {
+      // Mesmo endpoint usado no /profile: troca vira pendingEmail e o código
+      // é enviado ao novo endereço, sem alterar os fluxos do backend.
+      await api.updateProfile({
+        email: newEmail.trim(),
+        password: changePassword,
+      });
+      setEmail(newEmail.trim().toLowerCase());
+      setNewEmail("");
+      setChangePassword("");
+      setShowChangeEmail(false);
+      setCodeError(null);
+      start(60);
+      await refreshUser();
+      toast.success(t("emailVerification.changeRequested"));
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        setChangeError(t("profile.invalidPassword"));
+      } else if (err instanceof ApiError && err.status === 409) {
+        setChangeError(t("profile.emailTaken"));
+      } else if (err instanceof ApiError) {
+        setChangeError(err.message || t("emailVerification.changeEmailError"));
+      } else {
+        setChangeError(t("emailVerification.changeEmailError"));
+      }
+    } finally {
+      setChangingEmail(false);
+    }
+  };
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-md rounded-xl border border-border bg-card p-8 shadow-lg">
@@ -172,17 +210,33 @@ function VerifyEmailContent() {
           </div>
         )}
 
-        {status === "error" && (
+        {(status === "error" || status === "code") && (
           <div className="py-2">
-            <div className="flex flex-col items-center text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-amber-500/10">
-                <AlertTriangle className="h-8 w-8 text-amber-600 dark:text-amber-400" />
+            {status === "error" ? (
+              <div className="flex flex-col items-center text-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-amber-500/10">
+                  <AlertTriangle className="h-8 w-8 text-amber-600 dark:text-amber-400" />
+                </div>
+                <h1 className="mt-4 text-xl font-semibold">
+                  {t("emailVerification.errorTitle")}
+                </h1>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {errorMessage}
+                </p>
               </div>
-              <h1 className="mt-4 text-xl font-semibold">
-                {t("emailVerification.errorTitle")}
-              </h1>
-              <p className="mt-2 text-sm text-muted-foreground">{errorMessage}</p>
-            </div>
+            ) : (
+              <div className="flex flex-col items-center text-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+                  <MailCheck className="h-8 w-8 text-primary" />
+                </div>
+                <h1 className="mt-4 text-xl font-semibold">
+                  {t("emailVerification.codeSentTitle", { email: emailValue })}
+                </h1>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {t("emailVerification.codeSentDescription")}
+                </p>
+              </div>
+            )}
 
             <form onSubmit={handleVerifyCode} className="mt-6 space-y-3">
               <div className="text-center">
@@ -245,6 +299,94 @@ function VerifyEmailContent() {
                 {t("emailVerification.verifyCodeButton")}
               </Button>
             </form>
+
+            <p className="mt-4 rounded-lg bg-muted/50 p-3 text-center text-xs text-muted-foreground">
+              {t("emailVerification.typoHint")}{" "}
+              {isAuthenticated ? (
+                <button
+                  type="button"
+                  onClick={() => setShowChangeEmail((shown) => !shown)}
+                  className="font-medium text-primary hover:underline"
+                >
+                  {t("emailVerification.didNotReceiveChangeEmail")}
+                </button>
+              ) : (
+                <Link
+                  href={`/${locale}/profile`}
+                  className="font-medium text-primary hover:underline"
+                >
+                  {t("emailVerification.didNotReceiveChangeEmail")}
+                </Link>
+              )}
+            </p>
+
+            {showChangeEmail && isAuthenticated && (
+              <form
+                onSubmit={handleChangeEmail}
+                className="mt-3 space-y-3 rounded-lg border border-border p-3"
+              >
+                <p className="text-sm font-medium">
+                  {t("emailVerification.changeEmailTitle")}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {t("emailVerification.changeEmailDescription")}
+                </p>
+                <div>
+                  <label
+                    htmlFor="change-email-address"
+                    className="mb-1.5 block text-sm font-medium"
+                  >
+                    {t("emailVerification.newEmailLabel")}
+                  </label>
+                  <input
+                    id="change-email-address"
+                    type="email"
+                    value={newEmail}
+                    onChange={(e) => setNewEmail(e.target.value)}
+                    placeholder={t("emailVerification.emailPlaceholder")}
+                    className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="change-email-password"
+                    className="mb-1.5 block text-sm font-medium"
+                  >
+                    {t("emailVerification.changeEmailPasswordLabel")}
+                  </label>
+                  <input
+                    id="change-email-password"
+                    type="password"
+                    value={changePassword}
+                    onChange={(e) => setChangePassword(e.target.value)}
+                    autoComplete="current-password"
+                    className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    required
+                  />
+                </div>
+                {changeError && (
+                  <p className="text-sm text-red-500">{changeError}</p>
+                )}
+                <div className="flex gap-2">
+                  <Button
+                    type="submit"
+                    className="flex-1"
+                    disabled={changingEmail || !newEmail.trim() || !changePassword}
+                  >
+                    {changingEmail && <Loader2 className="h-4 w-4 animate-spin" />}
+                    {t("emailVerification.changeEmailSubmit")}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    onClick={() => setShowChangeEmail(false)}
+                  >
+                    {t("common.cancel")}
+                  </Button>
+                </div>
+              </form>
+            )}
 
             <div className="mt-6 border-t border-border pt-4">
               <p className="text-center text-xs text-muted-foreground">

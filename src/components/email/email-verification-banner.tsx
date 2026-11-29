@@ -125,6 +125,16 @@ export function EmailVerificationBanner({ className }: { className?: string }) {
             </Link>
           </Button>
           <Button
+            asChild
+            size="sm"
+            variant="outline"
+            className="gap-1.5 border-amber-600/40 bg-transparent text-amber-900 hover:bg-amber-500/20 dark:text-amber-100"
+          >
+            <Link href={`/${locale}/profile`}>
+              {t("emailVerification.didNotReceiveChangeEmail")}
+            </Link>
+          </Button>
+          <Button
             type="button"
             size="sm"
             variant="ghost"

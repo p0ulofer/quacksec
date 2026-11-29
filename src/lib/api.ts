@@ -219,6 +219,7 @@ class ApiClient {
     endpoint: string,
     options?: RequestInit,
     retries = 0,
+    skipAuth = false,
   ): Promise<T> {
     const url = `${getApiUrl()}${endpoint}`;
     const method = (options?.method ?? "GET").toUpperCase();
@@ -226,9 +227,12 @@ class ApiClient {
     const maxAttempts = idempotent ? 1 + retries : 1;
 
     const doFetch = async (): Promise<Response> => {
-      let token = getToken();
-      if (!token) {
-        token = (await refreshSession()) ? getToken() : undefined;
+      let token: string | undefined;
+      if (!skipAuth) {
+        token = getToken();
+        if (!token) {
+          token = (await refreshSession()) ? getToken() : undefined;
+        }
       }
 
       const send = async (accessToken?: string): Promise<Response> => {
@@ -255,14 +259,17 @@ class ApiClient {
 
       let response = await send(token);
 
-      if (response.status === 401 && (await refreshSession())) {
-        response = await send(getToken());
-      }
+      // Cadastro é público: não tenta refresh nem redireciona em 401.
+      if (!skipAuth) {
+        if (response.status === 401 && (await refreshSession())) {
+          response = await send(getToken());
+        }
 
-      if (response.status === 401) {
-        clearTokenCookies();
-        window.location.href = "/login";
-        throw new ApiError("Sessão expirada", 401);
+        if (response.status === 401) {
+          clearTokenCookies();
+          window.location.href = "/login";
+          throw new ApiError("Sessão expirada", 401);
+        }
       }
 
       return response;
@@ -389,6 +396,23 @@ class ApiClient {
 
   async getMe(): Promise<UserProfile> {
     return this.request<UserProfile>("/users/me", undefined, GET_RETRIES);
+  }
+
+  /** Cadastro público: usa o timeout do cliente, sem refresh de sessão. */
+  async register(data: {
+    name: string;
+    email: string;
+    password: string;
+  }): Promise<{ user: UserProfile; accessToken: string; refreshToken: string }> {
+    return this.request(
+      "/auth/register",
+      {
+        method: "POST",
+        body: JSON.stringify(data),
+      },
+      0,
+      true,
+    );
   }
 
   /** Confirma o e-mail a partir do token de uso único recebido por e-mail. */
