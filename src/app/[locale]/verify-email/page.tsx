@@ -300,27 +300,29 @@ function VerifyEmailContent() {
               </Button>
             </form>
 
-            <p className="mt-4 rounded-lg bg-muted/50 p-3 text-center text-xs text-muted-foreground">
-              {t("emailVerification.typoHint")}{" "}
-              {isAuthenticated ? (
-                <button
-                  type="button"
-                  onClick={() => setShowChangeEmail((shown) => !shown)}
-                  className="font-medium text-primary hover:underline"
-                >
-                  {t("emailVerification.didNotReceiveChangeEmail")}
-                </button>
-              ) : (
-                <Link
-                  href={`/${locale}/profile`}
-                  className="font-medium text-primary hover:underline"
-                >
-                  {t("emailVerification.didNotReceiveChangeEmail")}
-                </Link>
-              )}
-            </p>
+            {!user?.emailVerified && (
+              <p className="mt-4 rounded-lg bg-muted/50 p-3 text-center text-xs text-muted-foreground">
+                {t("emailVerification.typoHint")}{" "}
+                {isAuthenticated ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowChangeEmail((shown) => !shown)}
+                    className="font-medium text-primary hover:underline"
+                  >
+                    {t("emailVerification.didNotReceiveChangeEmail")}
+                  </button>
+                ) : (
+                  <Link
+                    href={`/${locale}/profile`}
+                    className="font-medium text-primary hover:underline"
+                  >
+                    {t("emailVerification.didNotReceiveChangeEmail")}
+                  </Link>
+                )}
+              </p>
+            )}
 
-            {showChangeEmail && isAuthenticated && (
+            {showChangeEmail && isAuthenticated && !user?.emailVerified && (
               <form
                 onSubmit={handleChangeEmail}
                 className="mt-3 space-y-3 rounded-lg border border-border p-3"

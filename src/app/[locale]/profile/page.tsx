@@ -62,6 +62,8 @@ export default function ProfilePage() {
 
   const name = nameDraft ?? user?.name ?? "";
   const email = emailDraft ?? user?.email ?? "";
+  // E-mail é a identidade da conta: só pode ser corrigido antes da verificação.
+  const emailEditable = !user?.emailVerified;
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -74,10 +76,12 @@ export default function ProfilePage() {
     setSavingProfile(true);
     setProfileError(null);
     try {
-      const emailChanged = email.trim().toLowerCase() !== user?.email.toLowerCase();
+      const emailChanged =
+        emailEditable &&
+        email.trim().toLowerCase() !== user?.email.toLowerCase();
       await api.updateProfile({
         name: name.trim(),
-        email: email.trim(),
+        ...(emailEditable ? { email: email.trim() } : {}),
         password: profilePassword,
       });
       setNameDraft(null);
@@ -94,6 +98,8 @@ export default function ProfilePage() {
         setProfileError(t("profile.invalidPassword"));
       } else if (err instanceof ApiError && err.status === 409) {
         toast.error(t("profile.emailTaken"));
+      } else if (err instanceof ApiError && err.status === 403) {
+        setProfileError(err.message || t("profile.emailLocked"));
       } else {
         toast.error(apiErrorMessage(err, t("profile.genericError")));
       }
@@ -213,7 +219,8 @@ export default function ProfilePage() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmailDraft(e.target.value)}
-                    className={`${inputClass} pl-9`}
+                    className={`${inputClass} pl-9 disabled:opacity-60`}
+                    disabled={!emailEditable}
                     required
                   />
                 </div>
@@ -222,6 +229,11 @@ export default function ProfilePage() {
                     {t("emailVerification.pendingEmailShort", {
                       email: user.pendingEmail,
                     })}
+                  </p>
+                )}
+                {!emailEditable && (
+                  <p className="text-xs text-muted-foreground">
+                    {t("profile.emailLocked")}
                   </p>
                 )}
               </div>

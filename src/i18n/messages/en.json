@@ -33,6 +33,7 @@
     "infoDescription": "Update your name and email",
     "name": "Name",
     "email": "Email",
+    "emailLocked": "Your email can't be changed after your account is verified.",
     "saveChanges": "Save changes",
     "updateSuccess": "Profile updated successfully!",
     "passwordTitle": "Change password",
