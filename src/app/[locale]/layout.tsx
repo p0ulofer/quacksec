@@ -38,10 +38,10 @@ export async function generateMetadata(
   const baseUrl = "https://quacksec.com";
 
   return {
-    title: locale === "pt-BR" ? "QuackSec — Segurança que ensina" : "QuackSec — Security that teaches",
+    title: locale === "pt-BR" ? "QuackSec — Segurança no fluxo de entrega" : "QuackSec — Security in your delivery flow",
     description: locale === "pt-BR"
-      ? "Scanner de vulnerabilidades educacional para aplicações web e APIs. Encontre falhas, entenda por que existem e aprenda a corrigir."
-      : "Educational vulnerability scanner for web applications and APIs. Find flaws, understand why they exist, and learn to fix them.",
+      ? "Plataforma de segurança para aplicações web e APIs. Escaneie, priorize riscos e acompanhe correções com validação por re-scan."
+      : "Security platform for web applications and APIs. Scan, prioritize risk, and track fixes with re-scan validation.",
     alternates: {
       languages: {
         "pt-BR": `${baseUrl}/pt-BR`,

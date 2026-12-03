@@ -5,7 +5,7 @@
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
 
-A interface web oficial do **QuackSec** — plataforma completa de **Application Security Posture Management (ASPM)** e **DevSecOps**. Desenvolvida com Next.js 14 (App Router), oferece uma experiência de usuário moderna, fluida e responsiva para monitoramento de segurança, triagem de vulnerabilidades, visualização de métricas de risco e aplicação de correções assistidas por Inteligência Artificial.
+A interface web oficial do **QuackSec** — plataforma de **Application Security Posture Management (ASPM)** e **DevSecOps** para o fluxo de entrega. Desenvolvida com Next.js 14 (App Router), oferece uma experiência de usuário moderna, fluida e responsiva para monitoramento de segurança, triagem de vulnerabilidades, visualização de métricas de risco e correção assistida por Inteligência Artificial.
 
 ---
 
@@ -21,8 +21,8 @@ A interface web oficial do **QuackSec** — plataforma completa de **Application
   - Logs detalhados de execução para diagnóstico técnico.
 - **Painel Interativo de Vulnerabilidades**:
   - Filtros dinâmicos por severidade, projeto, status do ciclo de vida e ferramenta detectora.
-  - Modal de detalhes técnicos com explicação contextual da falha, arquivo afetado e trecho de código.
-  - **IA Assistida (Auto-Fix)**: Exibição de trechos de código corrigidos e explicações geradas por Inteligência Artificial.
+  - Modal de detalhes técnicos com evidência, causa-raiz, impacto e recomendação de correção.
+  - **Correção assistida (Auto-Fix)**: snippets de código prontos para aplicar no framework/servidor do projeto.
 - **Internacionalização Native (i18n)**:
   - Suporte completo aos idiomas **Português (PT-BR)** e **Inglês (EN)** via `next-intl`.
 - **Tema Claro / Escuro (Dark Mode)**:

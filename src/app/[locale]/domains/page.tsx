@@ -378,7 +378,7 @@ export default function DomainsPage() {
             </div>
           </Reveal>
 
-          {/* Educational Notices Card */}
+          {/* Verification Notices Card */}
           <Reveal className="mt-6">
             <div className="rounded-xl border border-primary/20 bg-primary/5 p-5">
               <div className="flex items-center gap-2">

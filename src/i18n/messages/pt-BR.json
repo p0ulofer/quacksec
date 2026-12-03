@@ -56,10 +56,10 @@
     "genericError": "Não foi possível concluir a operação. Tente novamente."
   },
   "landing": {
-    "heroTitle1": "Segurança que",
-    "heroTitle2": "ensina",
-    "heroDescription": "O QuackSec escaneia suas aplicações e APIs em busca de vulnerabilidades — e, em vez de apenas apontar o problema,",
-    "heroHighlight": "explica por que ele existe e como corrigir",
+    "heroTitle1": "Segurança no",
+    "heroTitle2": "fluxo de entrega",
+    "heroDescription": "O QuackSec escaneia suas aplicações e APIs, prioriza o que realmente importa e conecta cada achado a um plano de correção —",
+    "heroHighlight": "com validação por re-scan depois do fix",
     "viewDashboard": "Ver dashboard",
     "viewVulnerabilities": "Ver vulnerabilidades",
     "scanTitle": "Iniciar scan",
@@ -69,10 +69,10 @@
     "scanButton": "Escanear",
     "modulesTitle": "Módulos do scanner",
     "modulesHeading": "Quatro lentes. Uma visão completa.",
-    "modulesDescription": "Cada módulo cobre uma camada diferente do seu sistema — do frontend às dependências — com foco em didática.",
-    "ctaTitle1": "Comece a enxergar como um",
-    "ctaTitle2": "atacante",
-    "ctaDescription": "Conecte seu projeto, rode um scan e transforme cada alerta em uma lição. Sem mágica — só clareza.",
+    "modulesDescription": "Cada módulo cobre uma camada diferente do seu sistema — do frontend às dependências — e alimenta a mesma fila de correção.",
+    "ctaTitle1": "Da detecção à",
+    "ctaTitle2": "correção validada",
+    "ctaDescription": "Rode um scan, priorize os riscos que travam a entrega e acompanhe cada correção até a validação por re-scan. Sem ruído — só o que precisa ser feito.",
     "openDashboard": "Abrir dashboard",
     "scanError": "Erro ao criar scan. O servidor pode estar ocupado ou acordando — tente novamente em instantes."
   },
@@ -265,13 +265,13 @@
     "config": "Configuração"
   },
   "footer": {
-    "description": "Segurança que ensina. Encontre vulnerabilidades, compreenda por que elas existem e aprenda a corrigir — tudo em uma plataforma só.",
+    "description": "Segurança no fluxo de entrega. Escaneie aplicações e APIs, priorize riscos e acompanhe cada correção até a validação por re-scan — em uma plataforma só.",
     "platform": "Plataforma",
     "documentation": "Documentação",
     "scannerGuide": "Guia de scanners",
     "cweOwasp": "CWE & OWASP",
     "gettingStarted": "Começando",
-    "copyright": "© 2026 QuackSec. Projeto educacional.",
+    "copyright": "© 2026 QuackSec. Todos os direitos reservados.",
     "docsAria": "Documentação",
     "siteAria": "Site",
     "emailAria": "Email"

@@ -17,7 +17,7 @@ export interface Vulnerability {
   remediation: string;
   safeExample: string;
   discoveredAt: string;
-  hasLearnModule: boolean;
+  hasFixSnippet: boolean;
 }
 
 export const severityConfig: Record<
@@ -63,7 +63,7 @@ export const vulnerabilities: Vulnerability[] = [
     safeExample:
       "Set-Cookie: session_id=eyJhbGciOiJIUzI1NiJ9...; Path=/; HttpOnly; Secure; SameSite=Strict",
     discoveredAt: "2026-08-12",
-    hasLearnModule: true,
+    hasFixSnippet: true,
   },
   {
     id: "VULN-002",
@@ -86,7 +86,7 @@ export const vulnerabilities: Vulnerability[] = [
     safeExample:
       "SELECT * FROM products WHERE name ILIKE $1 -- usando parameterized query",
     discoveredAt: "2026-08-14",
-    hasLearnModule: true,
+    hasFixSnippet: true,
   },
   {
     id: "VULN-003",
@@ -109,7 +109,7 @@ export const vulnerabilities: Vulnerability[] = [
     safeExample:
       "Access-Control-Allow-Origin: https://app.cyberlens.dev (apenas origens confiáveis)",
     discoveredAt: "2026-08-10",
-    hasLearnModule: false,
+    hasFixSnippet: false,
   },
   {
     id: "VULN-004",
@@ -131,7 +131,7 @@ export const vulnerabilities: Vulnerability[] = [
     safeExample:
       ".textContent = userInput  // em vez de .innerHTML = userInput",
     discoveredAt: "2026-08-13",
-    hasLearnModule: true,
+    hasFixSnippet: true,
   },
   {
     id: "VULN-005",
@@ -154,7 +154,7 @@ export const vulnerabilities: Vulnerability[] = [
     safeExample:
       'jwt.verify(token, secret, { algorithms: ["HS256"] })',
     discoveredAt: "2026-08-15",
-    hasLearnModule: true,
+    hasFixSnippet: true,
   },
   {
     id: "VULN-006",
@@ -177,7 +177,7 @@ export const vulnerabilities: Vulnerability[] = [
     safeExample:
       "rateLimit({ windowMs: 60_000, max: 5, keyGenerator: (req) => req.ip })",
     discoveredAt: "2026-08-08",
-    hasLearnModule: false,
+    hasFixSnippet: false,
   },
   {
     id: "VULN-007",
@@ -198,7 +198,7 @@ export const vulnerabilities: Vulnerability[] = [
       "Atualize log4j para a versão 2.17.1 ou superior. Revise todas as dependências periodicamente com ferramentas como OWASP Dependency-Check.",
     safeExample: "implementation 'org.apache.logging.log4j:log4j-core:2.17.1'",
     discoveredAt: "2026-08-01",
-    hasLearnModule: true,
+    hasFixSnippet: true,
   },
   {
     id: "VULN-008",
@@ -220,7 +220,7 @@ export const vulnerabilities: Vulnerability[] = [
     safeExample:
       "argon2.hash(password, { type: argon2.argon2id, memoryCost: 65536 })",
     discoveredAt: "2026-08-05",
-    hasLearnModule: false,
+    hasFixSnippet: false,
   },
   {
     id: "VULN-009",
@@ -241,7 +241,7 @@ export const vulnerabilities: Vulnerability[] = [
       "Desative a listagem de diretórios no servidor web. Restrinja acesso a arquivos internos com autenticação e autorização adequadas.",
     safeExample: "Nginx: autoindex off;",
     discoveredAt: "2026-08-03",
-    hasLearnModule: false,
+    hasFixSnippet: false,
   },
   {
     id: "VULN-010",
@@ -262,6 +262,6 @@ export const vulnerabilities: Vulnerability[] = [
       "Remova headers que expõem versões e tecnologias (Server, X-Powered-By). Configure o servidor para omitir essas informações.",
     safeExample: "app.disable('x-powered-by')",
     discoveredAt: "2026-08-14",
-    hasLearnModule: false,
+    hasFixSnippet: false,
   },
 ];

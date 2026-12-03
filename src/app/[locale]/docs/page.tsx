@@ -131,8 +131,9 @@ export default function DocsPage() {
     {
       category: isEn ? "Getting Started" : "Primeiros Passos",
       items: [
-        { id: "visao-geral", title: isEn ? "Overview & Philosophy" : "Visão Geral e Filosofia" },
+        { id: "visao-geral", title: isEn ? "Overview & Approach" : "Visão Geral e Abordagem" },
         { id: "como-funciona", title: isEn ? "How QuackSec Works" : "Como Funciona o QuackSec" },
+        { id: "fluxo-entrega", title: isEn ? "Delivery Flow" : "Fluxo de Entrega" },
         { id: "cadastro-ativacao", title: isEn ? "Account & Email Verification" : "Cadastro e Verificação de E-mail" },
       ],
     },
@@ -155,7 +156,7 @@ export default function DocsPage() {
       ],
     },
     {
-      category: isEn ? "Understanding Results" : "Dados & Resultados do Scan",
+      category: isEn ? "Scan Results" : "Dados & Resultados do Scan",
       items: [
         { id: "estrutura-resultado", title: isEn ? "Scan Metrics & Score" : "Métricas e Pontuação de Segurança" },
         { id: "campos-vulnerabilidade", title: isEn ? "Vulnerability Fields" : "Campos de Cada Vulnerabilidade" },
@@ -167,7 +168,7 @@ export default function DocsPage() {
       items: [
         { id: "planos-remediacao", title: isEn ? "Remediation Plans" : "Planos de Correção" },
         { id: "ciclo-vida-planos", title: isEn ? "Workflow & Lifecycle" : "Ciclo de Vida e Status" },
-        { id: "ia-educacional", title: isEn ? "Educational AI Insights" : "Inteligência Artificial Educativa" },
+        { id: "correcao-assistida", title: isEn ? "Assisted Remediation" : "Correção Assistida" },
         { id: "exemplos-correcao-ia", title: isEn ? "AI Code Fix Examples" : "Exemplos de Correção por Framework" },
       ],
     },
@@ -355,10 +356,10 @@ export default function DocsPage() {
                 {isEn ? "Getting Started" : "Primeiros Passos"}
               </div>
               <h2 className="text-2xl font-serif tracking-tight md:text-3xl">
-                {isEn ? "1. Overview & Philosophy" : "1. Visão Geral e Filosofia"}
+                {isEn ? "1. Overview & Approach" : "1. Visão Geral e Abordagem"}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                {isEn ? <><strong>QuackSec</strong> is a complete <strong>Application Security Posture Management (ASPM)</strong> solution designed to democratize and demystify web application and API security. Unlike tools that merely dump endless lists of alarming alerts, QuackSec operates under the motto <em>&ldquo;Security that teaches&rdquo;</em>.</> : <>O <strong>QuackSec</strong> é uma solução completa de <strong>Application Security Posture Management (ASPM)</strong> desenvolvida para democratizar e desmistificar a segurança de aplicações web e APIs. Ao contrário de ferramentas que apenas despejam listas intermináveis de alertas alarmantes, o QuackSec opera sob o lema <em>&ldquo;Segurança que ensina&rdquo;</em>.</>}
+                {isEn ? <><strong>QuackSec</strong> is a security platform for web applications and APIs built for the delivery flow. It scans live targets, turns raw findings into prioritized risk, and connects each one to a remediation plan validated by re-scan — instead of leaving your team with an endless list of alerts.</> : <>O <strong>QuackSec</strong> é uma plataforma de segurança para aplicações web e APIs pensada para o fluxo de entrega. Ela escaneia alvos em execução, transforma achados brutos em risco priorizado e conecta cada um a um plano de correção validado por re-scan — em vez de deixar o time com uma lista interminável de alertas.</>}
               </p>
 
               <div className="grid gap-4 sm:grid-cols-3 pt-2">
@@ -378,11 +379,11 @@ export default function DocsPage() {
                   <div className="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                     <Sparkles className="h-4 w-4" />
                   </div>
-                  <h3 className="text-sm font-semibold">{isEn ? "Educational Intelligence" : "Inteligência Educativa"}</h3>
+                  <h3 className="text-sm font-semibold">{isEn ? "Actionable Remediation" : "Correção Acionável"}</h3>
                   <p className="text-xs text-muted-foreground">
                     {isEn
-                      ? "Every vulnerability comes with a clear explanation of its impact and real code examples for immediate fixes."
-                      : "Cada vulnerabilidade é acompanhada por uma explicação clara do impacto e exemplos reais de código para correção imediata."}
+                      ? "Every finding includes evidence, impact and a concrete fix recommendation ready for the team to apply."
+                      : "Cada achado inclui evidência, impacto e uma recomendação concreta de correção pronta para o time aplicar."}
                   </p>
                 </div>
 
@@ -451,6 +452,68 @@ export default function DocsPage() {
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 rounded-lg border border-border bg-card/60 p-4">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-muted font-mono text-xs font-bold text-foreground">
+                      {item.step}
+                    </span>
+                    <div className="space-y-1">
+                      <h4 className="text-sm font-semibold">{item.title}</h4>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Fluxo de Entrega */}
+            <section id="fluxo-entrega" className="scroll-mt-24 space-y-4">
+              <h2 className="text-xl font-semibold tracking-tight">
+                {isEn ? "Security in the Delivery Flow" : "Segurança no Fluxo de Entrega"}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {isEn
+                  ? "QuackSec fits into the routine your team already has. A pragmatic cadence for keeping security moving with delivery:"
+                  : "O QuackSec se encaixa na rotina que seu time já tem. Uma cadência pragmática para manter a segurança no ritmo da entrega:"}
+              </p>
+
+              <div className="grid gap-3 sm:grid-cols-2 text-xs">
+                {[
+                  {
+                    step: "01",
+                    title: isEn ? "Scan the preview" : "Escaneie o preview",
+                    desc: isEn
+                      ? "Run a scan on the staging or preview URL before promoting the release to production."
+                      : "Rode um scan na URL de staging ou preview antes de promover a entrega para produção.",
+                  },
+                  {
+                    step: "02",
+                    title: isEn ? "Triage by risk" : "Faça a triagem por risco",
+                    desc: isEn
+                      ? "Filter critical and high findings, review the evidence and discard false positives."
+                      : "Filtre achados críticos e altos, revise as evidências e descarte falsos positivos.",
+                  },
+                  {
+                    step: "03",
+                    title: isEn ? "Open a remediation plan" : "Abra um plano de correção",
+                    desc: isEn
+                      ? "Group the confirmed findings into a plan with an owner, deadline and status."
+                      : "Agrupe os achados confirmados em um plano com responsável, prazo e status.",
+                  },
+                  {
+                    step: "04",
+                    title: isEn ? "Fix and re-scan" : "Corrija e reescaneie",
+                    desc: isEn
+                      ? "Apply the recommended fix, run a new scan and validate that the finding is gone."
+                      : "Aplique a correção recomendada, rode um novo scan e valide que o achado sumiu.",
+                  },
+                  {
+                    step: "05",
+                    title: isEn ? "Track the score" : "Acompanhe o score",
+                    desc: isEn
+                      ? "Compare the security score between releases to show progress over time."
+                      : "Compare o score de segurança entre entregas para mostrar a evolução ao longo do tempo.",
+                  },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3 rounded-lg border border-border bg-card/60 p-4">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10 font-mono text-xs font-bold text-primary">
                       {item.step}
                     </span>
                     <div className="space-y-1">
@@ -842,12 +905,12 @@ export default function DocsPage() {
                 {isEn ? "Scan Output & Data Schema" : "Dados e Resultados do Scan"}
               </div>
               <h2 className="text-2xl font-serif tracking-tight md:text-3xl">
-                {isEn ? "4. Understanding Scan Metrics & Outputs" : "4. Compreendendo as Métricas e Dados Retornados"}
+                {isEn ? "4. Scan Metrics & Outputs" : "4. Métricas e Dados Retornados"}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {isEn
-                  ? "Every scan run consolidates high-level data (general application metrics) and granular data (each individual vulnerability). Below we explain in detail what each metric means:"
-                  : "Toda execução de varredura consolida dados de alto nível (métricas gerais da aplicação) e dados granulares (cada vulnerabilidade individual). Abaixo explicamos detalhadamente o significado de cada métrica:"}
+                  ? "Every scan run consolidates high-level data (general application metrics) and granular data (each individual vulnerability). Below is the reference for each metric:"
+                  : "Toda execução de varredura consolida dados de alto nível (métricas gerais da aplicação) e dados granulares (cada vulnerabilidade individual). Abaixo está a referência de cada métrica:"}
               </p>
 
               {/* Tabela de métricas */}
@@ -904,8 +967,8 @@ export default function DocsPage() {
                   <span className="font-mono font-semibold text-primary">title & description</span>
                   <p className="text-muted-foreground">
                     {isEn
-                      ? "A descriptive name and technical summary explaining exactly the nature of the problem and its potential impact."
-                      : "Nome descritivo e sumário técnico explicando exatamente a natureza do problema e o impacto potencial."}
+                      ? "A descriptive name and technical summary of the problem's nature and potential impact."
+                      : "Nome descritivo e sumário técnico da natureza do problema e do impacto potencial."}
                   </p>
                 </div>
 
@@ -1057,10 +1120,10 @@ export default function DocsPage() {
                 {isEn ? "Remediation & Plans" : "Correção e Planos com IA"}
               </div>
               <h2 className="text-2xl font-serif tracking-tight md:text-3xl">
-                {isEn ? "5. Remediation Plans & Educational AI" : "5. Planos de Correção e Inteligência Artificial"}
+                {isEn ? "5. Remediation Plans & Assisted Fixes" : "5. Planos de Correção e Correções Assistidas"}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                {isEn ? <>Discovering vulnerabilities is only the first half of the security journey. The real value of <strong>QuackSec</strong> lies in closing the loop by creating collaborative <strong>Remediation Plans</strong>, guided by intelligent recommendations that teach your team to write defensively secure code.</> : <>Descobrir vulnerabilidades é apenas a primeira metade da jornada de segurança. O verdadeiro valor do <strong>QuackSec</strong> está em fechar o ciclo através da criação de <strong>Planos de Correção</strong> colaborativos, guiados por recomendações inteligentes que ensinam sua equipe a programar com segurança defensiva.</>}
+                {isEn ? <>Finding vulnerabilities is only half the work. QuackSec closes the loop with collaborative <strong>Remediation Plans</strong>: every finding gets an owner, a deadline and a status, and fixes are validated by re-scan before the risk is considered closed.</> : <>Encontrar vulnerabilidades é só metade do trabalho. O QuackSec fecha o ciclo com <strong>Planos de Correção</strong> colaborativos: cada achado recebe responsável, prazo e status, e as correções passam por validação de re-scan antes de o risco ser considerado encerrado.</>}
               </p>
 
               {/* Como Funciona o Plano de Correção */}
@@ -1253,14 +1316,14 @@ export default function DocsPage() {
               </div>
             </section>
 
-            {/* IA Educacional */}
-            <section id="ia-educacional" className="scroll-mt-24 space-y-4">
+            {/* Correção Assistida */}
+            <section id="correcao-assistida" className="scroll-mt-24 space-y-4">
               <h3 className="text-lg font-semibold tracking-tight flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-emerald-500" />
-                {isEn ? "How the Educational AI Works" : "Como Funciona a Inteligência Artificial Educativa"}
+                {isEn ? "How Assisted Remediation Works" : "Como Funciona a Correção Assistida"}
               </h3>
               <p className="text-sm text-muted-foreground">
-                {isEn ? <>QuackSec doesn&apos;t use AI just to rewrite generic CVE definitions. Our assistant acts as a <strong>senior security mentor</strong> alongside the developer:</> : <>O QuackSec não utiliza IA para apenas reescrever definições genéricas de CVEs. Nosso assistente atua como um <strong>mentor sênior de segurança</strong> ao lado do desenvolvedor:</>}
+                {isEn ? <>QuackSec uses AI to turn raw evidence into an actionable fix, not to rewrite generic CVE definitions. The assistant works from the finding&apos;s context:</> : <>O QuackSec usa IA para transformar evidência bruta em correção acionável, e não para reescrever definições genéricas de CVE. O assistente parte do contexto do achado:</>}
               </p>
 
               <div className="grid gap-3 sm:grid-cols-3 text-xs">
@@ -1268,11 +1331,11 @@ export default function DocsPage() {
                   <div className="flex h-7 w-7 items-center justify-center rounded bg-primary/10 text-primary">
                     <BookOpen className="h-4 w-4" />
                   </div>
-                  <h4 className="font-semibold text-foreground">{isEn ? "Clear Diagnosis" : "Diagnóstico Didático"}</h4>
+                  <h4 className="font-semibold text-foreground">{isEn ? "Objective Diagnosis" : "Diagnóstico Objetivo"}</h4>
                   <p className="text-muted-foreground leading-relaxed">
                     {isEn
-                      ? "Explains how the flaw works in plain language, without unnecessary jargon, highlighting the root cause in the code."
-                      : "Explica a mecânica da falha em linguagem direta, sem jargões desnecessários, destacando a causa-raiz no código."}
+                      ? "Describes the root cause, the affected component and the operational impact, backed by the evidence collected in the scan."
+                      : "Descreve a causa-raiz, o componente afetado e o impacto operacional, com base na evidência coletada no scan."}
                   </p>
                 </div>
 
@@ -1280,11 +1343,11 @@ export default function DocsPage() {
                   <div className="flex h-7 w-7 items-center justify-center rounded bg-rose-500/10 text-rose-600 dark:text-rose-400">
                     <ShieldAlert className="h-4 w-4" />
                   </div>
-                  <h4 className="font-semibold text-foreground">{isEn ? "Impact Simulation" : "Simulação de Impacto"}</h4>
+                  <h4 className="font-semibold text-foreground">{isEn ? "Risk Context" : "Contexto de Risco"}</h4>
                   <p className="text-muted-foreground leading-relaxed">
                     {isEn
-                      ? "Demonstrates how an attacker would exploit the vector in a real scenario (e.g. session hijacking through an insecure cookie)."
-                      : "Demonstra como um invasor exploraria o vetor em um cenário real (ex: sequestro de sessão por cookie inseguro)."}
+                      ? "Shows how the vector can be exploited in practice so the team can prioritize the fix against real delivery risk."
+                      : "Mostra como o vetor pode ser explorado na prática para o time priorizar a correção frente ao risco real de entrega."}
                   </p>
                 </div>
 
@@ -1295,8 +1358,8 @@ export default function DocsPage() {
                   <h4 className="font-semibold text-foreground">Auto-Fix Patch</h4>
                   <p className="text-muted-foreground leading-relaxed">
                     {isEn
-                      ? "Generates ready-to-copy-and-paste code snippets for your specific framework and server."
-                      : "Gera snippets de código prontos para copiar e colar para o seu framework e servidor específico."}
+                      ? "Generates ready-to-apply code snippets for your specific framework and server."
+                      : "Gera snippets prontos para aplicar no seu framework e servidor específicos."}
                   </p>
                 </div>
               </div>

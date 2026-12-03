@@ -56,10 +56,10 @@
     "genericError": "Could not complete the operation. Please try again."
   },
   "landing": {
-    "heroTitle1": "Security that",
-    "heroTitle2": "teaches",
-    "heroDescription": "QuackSec scans your applications and APIs for vulnerabilities — and instead of just pointing out the problem,",
-    "heroHighlight": "explains why it exists and how to fix it",
+    "heroTitle1": "Security in your",
+    "heroTitle2": "delivery flow",
+    "heroDescription": "QuackSec scans your applications and APIs, prioritizes what actually matters, and ties every finding to a remediation plan —",
+    "heroHighlight": "with re-scan validation after the fix",
     "viewDashboard": "View dashboard",
     "viewVulnerabilities": "View vulnerabilities",
     "scanTitle": "Start scan",
@@ -69,10 +69,10 @@
     "scanButton": "Scan",
     "modulesTitle": "Scanner modules",
     "modulesHeading": "Four lenses. One complete view.",
-    "modulesDescription": "Each module covers a different layer of your system — from frontend to dependencies — with a focus on teaching.",
-    "ctaTitle1": "Start seeing like an",
-    "ctaTitle2": "attacker",
-    "ctaDescription": "Connect your project, run a scan, and turn every alert into a lesson. No magic — just clarity.",
+    "modulesDescription": "Each module covers a different layer of your system — from frontend to dependencies — and feeds the same remediation queue.",
+    "ctaTitle1": "From detection to",
+    "ctaTitle2": "validated fix",
+    "ctaDescription": "Run a scan, prioritize the risks blocking delivery, and track every fix through to re-scan validation. No noise — just what needs to be done.",
     "openDashboard": "Open dashboard",
     "scanError": "Error creating scan. The server may be busy or waking up — please try again in a moment."
   },
@@ -265,13 +265,13 @@
     "config": "Configuration"
   },
   "footer": {
-    "description": "Security that teaches. Find vulnerabilities, understand why they exist and learn to fix them — all in one platform.",
+    "description": "Security in your delivery flow. Scan applications and APIs, prioritize risk, and track every fix through re-scan validation — all in one platform.",
     "platform": "Platform",
     "documentation": "Documentation",
     "scannerGuide": "Scanner guide",
     "cweOwasp": "CWE & OWASP",
     "gettingStarted": "Getting started",
-    "copyright": "© 2026 QuackSec. Educational project.",
+    "copyright": "© 2026 QuackSec. All rights reserved.",
     "docsAria": "Documentation",
     "siteAria": "Site",
     "emailAria": "Email"
