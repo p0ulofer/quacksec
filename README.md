@@ -1,116 +1,181 @@
-# 🦆 QuackSec — Frontend UI
+# QuackSec
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
+Plataforma de DevSecOps para aplicações web e APIs. O QuackSec escaneia uma URL, prioriza os riscos encontrados e conecta cada achado a um plano de correção com validação por re-scan.
 
-A interface web oficial do **QuackSec** — plataforma de **Application Security Posture Management (ASPM)** e **DevSecOps** para o fluxo de entrega. Desenvolvida com Next.js 14 (App Router), oferece uma experiência de usuário moderna, fluida e responsiva para monitoramento de segurança, triagem de vulnerabilidades, visualização de métricas de risco e correção assistida por Inteligência Artificial.
+> Este repositório contém a interface web. A API, os workers e a infraestrutura de scan ficam no repositório [quackback](https://github.com/p0ulofer/quackback). Detalhes visuais e de UI estão em [UI.md](UI.md).
 
----
+## Stack
 
-## 📸 Principais Recursos da UI
+| Camada | Tecnologia |
+|--------|------------|
+| Frontend | Next.js 16, React 19, Tailwind CSS 4, shadcn/ui, Framer Motion, Recharts |
+| Backend | NestJS, TypeORM, BullMQ |
+| Workers | TypeScript (scanner de API, analisador de dependências, analisador de configuração) |
+| Banco | PostgreSQL 16 |
+| Fila | Redis 7 |
+| Infra | Docker Compose |
 
-- **Dashboard Executivo e Operacional**:
-  - Métricas de risco global da organização e pontuação de saúde de segurança (Security Score).
-  - Gráficos interativos de severidade (Crítico, Alto, Médio, Baixo).
-  - Resumo de vulnerabilidades ativas, pendentes de correção e resolvidas.
-- **Gestão & Orquestração de Scans**:
-  - Disparo manual e agendamento de varreduras SAST, DAST, SCA, Secret Scanning e Container.
-  - Acompanhamento do progresso dos scans em tempo real via **Server-Sent Events (SSE)** / WebSockets.
-  - Logs detalhados de execução para diagnóstico técnico.
-- **Painel Interativo de Vulnerabilidades**:
-  - Filtros dinâmicos por severidade, projeto, status do ciclo de vida e ferramenta detectora.
-  - Modal de detalhes técnicos com evidência, causa-raiz, impacto e recomendação de correção.
-  - **Correção assistida (Auto-Fix)**: snippets de código prontos para aplicar no framework/servidor do projeto.
-- **Internacionalização Native (i18n)**:
-  - Suporte completo aos idiomas **Português (PT-BR)** e **Inglês (EN)** via `next-intl`.
-- **Tema Claro / Escuro (Dark Mode)**:
-  - Design sofisticado ajustável às preferências visuais do usuário.
-
----
-
-## 🛠️ Stack Tecnológica
-
-- **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
-- **Linguagem**: [TypeScript](https://www.typescriptlang.org/)
-- **Estilização**: [TailwindCSS](https://tailwindcss.com/) com design system baseado em tokens
-- **Componentes**: Radix UI / Shadcn UI
-- **Ícones**: [Lucide React](https://lucide.dev/)
-- **Internacionalização**: [`next-intl`](https://next-intl-docs.vercel.app/)
-- **Gerenciamento de Requisições**: Axios & Fetch API envelopado
-- **Gerenciamento de Formulários**: React Hook Form com validação Zod
-
----
-
-## 📁 Estrutura do Projeto
-
-```
-frontend/
-├── src/
-│   ├── app/                      # App Router do Next.js
-│   │   └── [locale]/             # Suporte a rotas internacionalizadas (/pt, /en)
-│   │       ├── dashboard/        # Painel principal de estatísticas e gráficos
-│   │       ├── scans/            # Páginas de execução e histórico de scans
-│   │       ├── vulnerabilidades/ # Lista e detalhes de falhas identificadas
-│   │       ├── aplicacoes/       # Cadastro e gestão de projetos
-│   │       └── configuracoes/    # Perfil, usuários, RBAC e integrações
-│   ├── components/               # Componentes UI reutilizáveis
-│   │   ├── layout/               # Sidebar, Header, Navbar e Footer
-│   │   ├── ui/                   # Botões, Modais, Cards, Badges, Inputs (Shadcn/UI)
-│   │   └── vulnerabilities/      # Tabelas interativas, filtros e modal de IA
-│   ├── i18n/                     # Configurações e dicionários de tradução
-│   │   ├── messages/             # Arquivos JSON de tradução (pt.json, en.json)
-│   │   └── config.ts             # Idiomas suportados e roteamento i18n
-│   ├── lib/                      # Cliente de API centralizado (Axios) e utilitários
-│   └── middleware.ts             # Middleware de internacionalização e autenticação
-├── public/                       # Ativos estáticos (Logos, favicons, imagens)
-├── package.json
-└── tailwind.config.js
-```
-
----
-
-## 🚀 Como Executar Localmente
+## Como rodar
 
 ### Pré-requisitos
-- **Node.js**: v18.0.0 ou superior
-- **npm** ou **yarn** / **pnpm**
-- Instância da API Backend (`quackback`) em execução
 
-### Step-by-Step
+- Node.js 22+
+- Docker + Docker Compose
+- npm 10+
 
-1. **Instale as dependências**:
-   ```bash
-   npm install
-   ```
+### 1. Subir infraestrutura (PostgreSQL + Redis)
 
-2. **Configure as Variáveis de Ambiente**:
-   Crie um arquivo `.env.local` na raiz da pasta `frontend`:
-   ```env
-   NEXT_PUBLIC_API_URL=http://localhost:3001
-   ```
+No repositório do backend:
 
-3. **Inicie o servidor de desenvolvimento**:
-   ```bash
-   npm run dev
-   ```
+```bash
+cd quackback
+docker compose up -d postgres redis
+docker compose build backend && docker compose up -d backend   # imagem com as ferramentas de scan
+```
 
-4. **Acesse no navegador**:
-   Abra [http://localhost:3000](http://localhost:3000)
+> **Nota:** O PostgreSQL local (porta 5432) pode conflitar. O Docker usa porta 5433 por padrão.
 
----
+### 2. Backend
 
-## 📜 Scripts Disponíveis
+```bash
+cd quackback
+cp .env.example .env
+npm install
+npm run start:dev
+```
 
-| Comando | Descrição |
-| :--- | :--- |
-| `npm run dev` | Inicia o servidor Next.js em modo de desenvolvimento com hot-reload |
-| `npm run build` | Compila o projeto para produção otimizando assets |
-| `npm run start` | Inicia o servidor em modo de produção (após o build) |
-| `npm run lint` | Executa o ESLint para verificar padrões e problemas no código |
+O backend roda em `http://localhost:3001`. Swagger docs em `http://localhost:3001/api`.
 
----
+### 3. Frontend
 
-## 📄 Licença
-Este repositório faz parte da suíte **QuackSec**. Uso interno e comercial sujeito aos termos de licença da plataforma.
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+O frontend roda em `http://localhost:3000`.
+
+## Módulos de análise
+
+O motor de análise possui 3 módulos que rodam de forma assíncrona via fila BullMQ:
+
+### 1. Scanner de API
+
+- Ausência de rate limiting (requisições sequenciais controladas + headers `X-RateLimit-*`)
+- Métodos HTTP desnecessários habilitados (OPTIONS, TRACE, PUT, DELETE)
+- Endpoints de desenvolvimento expostos (`/debug`, `/.git`, `/actuator`, etc)
+- Documentação Swagger/OpenAPI pública (descoberta e parse da spec para enumerar endpoints)
+- Falhas de validação de entrada (stack traces, XSS reflected)
+- APIs antigas ou esquecidas (`/v1/` ativa junto com `/v2/`)
+
+### 2. Analisador de Dependências (descoberta passiva)
+
+- Manifestos públicos (`package.json`, `composer.lock`, `requirements.txt`, `.env`)
+- Fingerprint de bibliotecas via headers (`X-Powered-By`, `Server`)
+- Fingerprint de bibliotecas client-side (scripts e bundles JS)
+- Source maps expostos
+- Todo achado carrega nível de confiança explícito (alto/médio/baixo)
+
+### 3. Analisador de Configuração
+
+- CORS mal configurado (origem arbitrária)
+- TLS/SSL (protocolo, cifra, certificado expirado/self-signed)
+- Variáveis de ambiente publicamente acessíveis
+- Credenciais expostas em arquivos públicos
+- Security headers ausentes (HSTS, CSP, X-Frame-Options, etc)
+- Portas adicionais expostas (faixa segura/comum, timeout curto, nunca varredura agressiva)
+- Banners de servidor EOL + indícios de container (com nota "não verificável via URL" quando não confirmável)
+- Endpoints de log públicos contendo tokens/senhas
+
+### Ferramentas externas (Etapa 3)
+
+Os workers chamam ferramentas de segurança via `child_process` (imagem Docker):
+
+- **ffuf** — fuzzing de rotas com wordlist do SecLists (normal: `quickhits.txt`; modo `lab`: `raft-medium-directories.txt`)
+- **httpx** — fingerprint de tecnologias e servidor (alimenta o analisador de dependências)
+- **testssl.sh** — deep check de TLS/SSL (substitui/complementa o handshake manual)
+- **Nikto** — scanner clássico de servidor web
+- **SecLists** — wordlists base para o ffuf
+
+#### Wordlists via volume externo (SecLists fora da imagem)
+
+O SecLists **não** é embutido no build da imagem (repositório grande — builds travados/GB de disco em redes instáveis). Ele vive num volume montado em `/wordlists`:
+
+```bash
+# 1. Popule o volume uma única vez, fora do build:
+sh quackback/scripts/populate-wordlists.sh ./wordlists
+
+# 2. O compose monta ./wordlists em /wordlists no container (ver docker-compose.yml).
+```
+
+Resolução da wordlist do ffuf (por ordem de prioridade):
+
+1. `FFUF_WORDLIST` / `FFUF_WORDLIST_LAB` (caminho customizado)
+2. `WORDLIST_PATH` (caminho completo para uma wordlist específica)
+3. `SECLISTS_DIR` + default do modo (ex: `/wordlists/Discovery/Web-Content/quickhits.txt`)
+4. **Wordlist mínima embutida na imagem** (`/opt/wordlists/fallback.txt`, ~100 rotas) — o worker nunca quebra se o volume não estiver montado
+
+Atualizar wordlists não exige rebuild da imagem, e todos os workers compartilham o mesmo volume.
+
+#### Binários versionados no repositório
+
+O ffuf e httpx **não** são compilados (`go install`) nem baixados no build da imagem — os binários das releases oficiais ficam versionados em `quackback/tools/` (ver `quackback/tools/README.md`) e o Dockerfile apenas faz `COPY`. Atualizar versão é ação manual e intencional:
+
+```bash
+sh quackback/scripts/download-tools.sh                   # baixa + verifica checksum (linux/amd64)
+TOOLS_ARCH=arm64 sh quackback/scripts/download-tools.sh  # outra arquitetura
+```
+
+A saída bruta das ferramentas passa pela **camada de correlação com a API do Gemini** (`src/ai/`, SDK oficial `@google/genai`): a IA classifica severidade, confiança, categoria OWASP, descrição e recomendação com **grounding rígido** (nunca inventa achados) e retorno validado por schema. Sem `GEMINI_API_KEY` ou em erro, cai para classificação heurística local. Configuração: `SCAN_MODE`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_RATE_LIMIT_PER_MINUTE`, `TOOL_TIMEOUT_*`, paths das ferramentas, `WORDLIST_PATH`, `SECLISTS_DIR`, `FALLBACK_WORDLIST` (ver `quackback/.env.example`).
+
+## Endpoints da API
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| `POST` | `/scans` | Criar novo scan (rate limit: 5/min por IP) |
+| `GET` | `/scans` | Listar scans |
+| `GET` | `/scans/dashboard` | Estatísticas do dashboard |
+| `GET` | `/scans/:id` | Detalhes do scan |
+| `GET` | `/vulnerabilities` | Listar vulnerabilidades |
+| `GET` | `/vulnerabilities/:id` | Detalhes da vulnerabilidade |
+| `PATCH` | `/vulnerabilities/:id/status` | Atualizar status |
+| `GET` | `/dependencies/scan/:scanId` | Dependências de um scan |
+
+### Criar scan
+
+```bash
+curl -X POST http://localhost:3001/scans \
+  -H "Content-Type: application/json" \
+  -d '{"targetUrl":"https://example.com"}'
+```
+
+## Estrutura do projeto
+
+```
+quacksec/
+├── frontend/          # Next.js (UI)
+│   └── src/
+│       ├── app/       # Rotas (landing, dashboard, vulnerabilidades, scans)
+│       ├── components/# Componentes UI
+│       └── lib/       # API client, utilitários
+└── quackback/         # NestJS (API + Workers)
+    ├── src/
+    │   ├── ai/            # Gemini + ReportGenerator
+    │   ├── scans/         # Módulo de scans + processor BullMQ
+    │   │   └── workers/   # Workers de análise (chamam ffuf/httpx/nikto/testssl)
+    │   ├── vulnerabilities/# Módulo de vulnerabilidades
+    │   ├── dependencies/   # Módulo de dependências
+    │   └── common/         # Enums, tipos, security, tools (subprocess)
+    └── docker-compose.yml
+```
+
+## Regras de segurança
+
+- Verificação de posse do domínio antes de testes ativos (adiada — campo `domainVerified` já no modelo)
+- Bloqueio de SSRF contra redes internas/IPs privados (`UrlSafetyService`; liberar via `ALLOW_PRIVATE_URLS=true` apenas em dev)
+- Validação rigorosa da URL (protocolo http/https, sem credenciais embutidas, resolução DNS)
+- Rate limit por IP no `POST /scans` (`SCAN_RATE_LIMIT_PER_MINUTE`)
+- Workers com rate limit interno (timeouts curtos, port scan apenas em faixa comum)
+- Sanitização de evidências antes de exibir no relatório (máscara de tokens/chaves/senhas)
+- Testes de autorização (BOLA/IDOR) apenas com contas de teste fornecidas pelo usuário
