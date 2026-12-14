@@ -61,13 +61,10 @@ export function isConnectionError(err: unknown): boolean {
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function getApiUrl(): string {
-  const url = process.env.NEXT_PUBLIC_API_URL;
-  if (!url) {
-    throw new Error(
-      "NEXT_PUBLIC_API_URL não definida — configure-a nas variáveis de ambiente (Vercel)."
-    );
-  }
-  return url;
+  // "/api" usa o proxy same-origin (route handler /api/[...path]).
+  // Também aceita uma URL absoluta, mantendo compatibilidade com deploys
+  // antigos que apontavam direto para o Render.
+  return process.env.NEXT_PUBLIC_API_URL || "/api";
 }
 
 function getCookie(name: string): string | undefined {
