@@ -56,7 +56,7 @@
     "genericError": "Não foi possível concluir a operação. Tente novamente."
   },
   "landing": {
-    "heroTitle1": "Segurança no",
+    "heroTitle1": "Segurança na entrega",
     "heroTitle2": "fluxo de entrega",
     "heroDescription": "O QuackSec escaneia suas aplicações e APIs, prioriza o que realmente importa e conecta cada achado a um plano de correção —",
     "heroHighlight": "com validação por re-scan depois do fix",
